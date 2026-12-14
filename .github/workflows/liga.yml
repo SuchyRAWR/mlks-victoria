@@ -1,0 +1,33 @@
+# Co kilka godzin pobiera tabele, wyniki i zawodników z liga.dozts.pl i zapisuje liga.js.
+# Commit powstaje tylko wtedy, gdy dane się zmieniły. Ręcznie: zakładka Actions → „Aktualizacja danych z ligi” → Run workflow.
+name: Aktualizacja danych z ligi
+
+on:
+  schedule:
+    - cron: "17 5,11,17,21 * * *"   # UTC: ok. 6:17, 12:17, 18:17, 22:17 czasu polskiego (zimą)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: liga
+
+jobs:
+  aktualizuj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I aktualizuj_lige.py
+      - name: Zapisz zmiany i przebuduj stronę
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- liga.js && { echo "Bez zmian."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add liga.js
+          git commit -m "Dane z ligi: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push
+          # push wykonany tokenem Actions nie zawsze uruchamia budowanie Pages — wymuszamy je
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

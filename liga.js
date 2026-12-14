@@ -1,7 +1,7 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
  "aktualizacja": "2026-12-14 21:22",
- "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
+ "zrodlo": "http://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
   "telefon": "501 437 928",
