@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLKS Victoria Jelcz-Laskowice — Tenis Stołowy</title>
+<meta name="description" content="Miejski Ludowy Klub Sportowy Victoria Jelcz-Laskowice — tenis stołowy dla dzieci, młodzieży i dorosłych. Treningi, rozgrywki, zapisy.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span></span><i></i></div>
+
+<header class="nav" id="nav">
+  <a href="#start" class="nav__brand"><img src="img/logo.webp" alt="Logo MLKS Victoria"><span>VICTORIA</span></a>
+  <button class="nav__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" class="nav__menu">
+    <a href="#aktualnosci">Aktualności</a>
+    <a href="#zapisy">Zapisy</a>
+    <a href="#zasady">Zasady</a>
+    <a href="#czlonkowie">Członkowie</a>
+    <a href="#tabela">Tabela i wyniki</a>
+    <a href="#sponsorzy">Sponsorzy</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#zapisy" class="btn btn--red btn--sm">Dołącz</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="start">
+  <div class="hero__slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__content">
+    <p class="kicker reveal">Miejski Ludowy Klub Sportowy</p>
+    <h1 class="hero__title" aria-label="Victoria">
+      <span class="split">VICTORIA</span>
+    </h1>
+    <p class="hero__sub reveal"><b>Jelcz-Laskowice</b> · Tenis stołowy</p>
+    <p class="hero__words reveal" aria-label="Pasja, trening, rozwój, sukcesy">
+      <span>Pasja</span><span>Trening</span><span>Rozwój</span><span>Sukcesy</span>
+    </p>
+    <div class="hero__cta reveal">
+      <a href="#zapisy" class="btn btn--red magnet">Dołącz do nas</a>
+      <a href="#akcja" class="btn btn--ghost magnet">Zobacz akcję ↓</a>
+    </div>
+  </div>
+  <div class="hero__logo reveal"><img src="img/logo.webp" alt=""></div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Pasja</span><b>●</b><span>Trening</span><b>●</b><span>Rozwój</span><b>●</b><span>Sukcesy</span><b>●</b><span>Zagraj z pasją</span><b>●</b>
+    <span>Pasja</span><b>●</b><span>Trening</span><b>●</b><span>Rozwój</span><b>●</b><span>Sukcesy</span><b>●</b><span>Zagraj z pasją</span><b>●</b>
+  </div>
+</div>
+
+<!-- ============ O KLUBIE ============ -->
+<section class="section about" id="klub">
+  <div class="wrap">
+    <div class="about__grid">
+      <div class="reveal">
+        <p class="kicker">O klubie</p>
+        <h2 class="h2">Gramy szybko.<br><em>Rośniemy razem.</em></h2>
+        <p class="lead">MLKS „Victoria” Jelcz-Laskowice to klub tenisa stołowego dla dzieci, młodzieży i dorosłych. Uczymy od podstaw, startujemy w zawodach i ligach, a przede wszystkim — tworzymy przyjazną, klubową atmosferę.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="3">0</b><span>grupy wiekowe</span></div>
+          <div class="stat"><b data-count="2">0</b><span>treningi dzieci / tydz.</span></div>
+          <div class="stat"><b data-count="100" data-suffix="%">0</b><span>pasji</span></div>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature tilt reveal"><span class="feature__ico">📅</span><h3>Treningi</h3><p>dla dzieci, młodzieży i dorosłych</p></div>
+        <div class="feature tilt reveal"><span class="feature__ico">👥</span><h3>Kadra</h3><p>doświadczeni trenerzy</p></div>
+        <div class="feature tilt reveal"><span class="feature__ico">📈</span><h3>Rozwój</h3><p>sportowy i zdrowa rywalizacja</p></div>
+        <div class="feature tilt reveal"><span class="feature__ico">🏆</span><h3>Zawody</h3><p>udział w turniejach i ligach</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENA AKCJI (przewijanie) ============ -->
+<section class="action" id="akcja" aria-label="Animowana scena: zawodnik Victorii zdobywa punkt">
+  <div class="action__sticky">
+    <canvas class="action__canvas"></canvas>
+    <div class="action__end">
+      <p class="kicker">Twoja kolej</p>
+      <h2>Zagraj<br><em>z pasją!</em></h2>
+      <div class="hero__cta"><a href="#zapisy" class="btn btn--red magnet">Dołącz do drużyny</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DLACZEGO WARTO ============ -->
+<section class="section why" id="dlaczego">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Dlaczego tenis stołowy?</p><h2 class="h2">Więcej niż <em>sport</em></h2></div></div>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="pillar__n">01</span><h3>Rozwój i zabawa</h3><p>Ćwiczymy refleks, koncentrację i koordynację — a przy tym świetnie się bawimy.</p></div>
+      <div class="pillar reveal"><span class="pillar__n">02</span><h3>Sport na całe życie</h3><p>Uczymy techniki, fair play i zdrowej rywalizacji. W ping-ponga gra się w każdym wieku.</p></div>
+      <div class="pillar reveal"><span class="pillar__n">03</span><h3>Przyjazna atmosfera</h3><p>Trenujemy w miłej, klubowej atmosferze, pod okiem doświadczonego trenera.</p></div>
+    </div>
+    <ul class="gains">
+      <li class="reveal"><span>🏓</span>Nauka od podstaw i doskonalenie umiejętności</li>
+      <li class="reveal"><span>⚡</span>Aktywność i zdrowy styl życia</li>
+      <li class="reveal"><span>🚀</span>Większa pewność siebie i motywacja</li>
+      <li class="reveal"><span>🤝</span>Nowe znajomości i świetna zabawa</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ AKTUALNOŚCI ============ -->
+<section class="section news" id="aktualnosci">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kicker">Z życia klubu</p><h2 class="h2">Aktualności</h2></div>
+      <div class="filters" role="group" aria-label="Filtruj aktualności">
+        <button class="chip is-on" data-f="*">Wszystko</button>
+        <button class="chip" data-f="Rozgrywki">Rozgrywki</button>
+        <button class="chip" data-f="Ogłoszenie">Ogłoszenia</button>
+      </div>
+    </div>
+    <div class="news__grid" id="newsGrid"></div>
+    <p class="center reveal"><a class="btn btn--ghost-dark magnet" id="fbLink" target="_blank" rel="noopener">Więcej na naszym Facebooku →</a></p>
+  </div>
+</section>
+
+<!-- ============ ZAPISY ============ -->
+<section class="section signup" id="zapisy">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Treningi i zapisy</p><h2 class="h2 h2--light">Dołącz do <em>Victorii</em></h2></div></div>
+    <div class="schedule" id="schedule"></div>
+    <div class="signup__grid">
+      <form class="form reveal" id="signupForm" novalidate>
+        <h3>Formularz zapisu</h3>
+        <label>Imię i nazwisko uczestnika<input name="imie" required autocomplete="name"></label>
+        <div class="row">
+          <label>Wiek<input name="wiek" type="number" min="4" max="99" required></label>
+          <label>Grupa<select name="grupa" id="grupaSel"></select></label>
+        </div>
+        <label>Telefon kontaktowy<input name="telefon" type="tel" required autocomplete="tel"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+        <label>Uwagi (np. doświadczenie)<textarea name="uwagi" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" name="rodo" required> Wyrażam zgodę na kontakt w sprawie zapisu.</label>
+        <button class="btn btn--red magnet" type="submit">Wyślij zgłoszenie 🏓</button>
+        <p class="form__msg" role="status"></p>
+      </form>
+      <div class="kids reveal tilt">
+        <p class="kicker">Zapraszamy dzieci</p>
+        <h3>Treningi<br><em>tenisa</em><br>stołowego</h3>
+        <div class="kids__when"><b>Pon.<span>&amp;</span>Śr.</b><strong>17:00–18:00</strong></div>
+        <ul>
+          <li>Nauka od podstaw</li>
+          <li>Doświadczony trener</li>
+          <li>Refleks, koncentracja, koordynacja</li>
+          <li>Fair play i zdrowa rywalizacja</li>
+        </ul>
+        <p class="kids__go">Dołącz do nas!</p>
+        <span class="kids__ball" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZASADY ============ -->
+<section class="section rules" id="zasady">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Fair play</p><h2 class="h2">Zasady</h2></div>
+      <div class="filters" role="tablist">
+        <button class="chip is-on" role="tab" aria-selected="true" data-tab="gra">Zasady gry</button>
+        <button class="chip" role="tab" aria-selected="false" data-tab="klub">Regulamin klubu</button>
+      </div>
+    </div>
+    <div class="tabpanel is-on" data-panel="gra">
+      <div class="rules__grid">
+        <div class="rule reveal"><b>11</b><h3>Set do 11 punktów</h3><p>Przy stanie 10:10 gra toczy się do uzyskania 2 punktów przewagi.</p></div>
+        <div class="rule reveal"><b>2</b><h3>Zmiana serwisu co 2</h3><p>Serwis zmienia się co dwa punkty, a od 10:10 — co jeden.</p></div>
+        <div class="rule reveal"><b>16</b><h3>Podrzut min. 16 cm</h3><p>Piłka z otwartej dłoni, niemal pionowo w górę, bez nadawania rotacji ręką.</p></div>
+        <div class="rule reveal"><b>1×</b><h3>Odbicie po obu stronach</h3><p>Przy serwisie piłka musi dotknąć najpierw własnej, a potem połowy przeciwnika.</p></div>
+        <div class="rule reveal"><b>3/5</b><h3>Mecz do 3 wygranych setów</h3><p>Najczęściej gra się do 3 z 5 lub 4 z 7 setów.</p></div>
+        <div class="rule reveal"><b>let</b><h3>Powtórka serwisu</h3><p>Gdy serwowana piłka dotknie siatki i spadnie poprawnie — serwis się powtarza.</p></div>
+      </div>
+    </div>
+    <div class="tabpanel" data-panel="klub">
+      <ol class="regs reveal">
+        <li>Na treningi przychodzimy punktualnie, w stroju sportowym i czystym obuwiu na halę.</li>
+        <li>Szanujemy trenerów, kolegów, rywali i sprzęt klubowy.</li>
+        <li>Obowiązuje zasada fair play — na treningu i w zawodach.</li>
+        <li>Nieobecność zgłaszamy trenerowi z wyprzedzeniem.</li>
+        <li>Dzieci pozostają pod opieką trenera wyłącznie w czasie zajęć.</li>
+        <li>Członkowie klubu opłacają składki w ustalonym terminie. [UZUPEŁNIJ szczegóły]</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CZŁONKOWIE ============ -->
+<section class="section members" id="czlonkowie">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Drużyna</p><h2 class="h2 h2--light">Członkowie</h2></div></div>
+    <div class="members__grid" id="membersGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TABELA ============ -->
+<section class="section table" id="tabela">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker" id="leagueName">Liga</p><h2 class="h2">Tabela i wyniki</h2></div>
+      <div class="filters" id="teamTabs" role="tablist" aria-label="Drużyna"></div>
+    </div>
+    <div class="league">
+      <div class="table__wrap reveal">
+        <table>
+          <thead><tr><th>#</th><th class="l">Drużyna</th><th title="Mecze">M</th><th title="Zwycięstwa">Z</th><th title="Remisy">R</th><th title="Porażki">P</th><th title="Bilans gier">Gry</th><th title="Bilans setów">Sety</th><th>Pkt</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="fixtures reveal"><h3>Terminarz i wyniki</h3><ol class="matches" id="matches"></ol></div>
+    </div>
+    <p class="source" id="ligaSource"></p>
+  </div>
+</section>
+
+<!-- ============ SPONSORZY ============ -->
+<section class="section sponsors" id="sponsorzy">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Dziękujemy</p><h2 class="h2">Sponsorzy i partnerzy</h2></div></div>
+    <div class="sponsors__grid" id="sponsorsGrid"></div>
+    <div class="cta-box reveal">
+      <h3>Zostań sponsorem Victorii</h3>
+      <p>Wesprzyj rozwój młodych sportowców z Jelcza-Laskowic. Twoje logo na stronie, w hali i na strojach.</p>
+      <a class="btn btn--red magnet" id="sponsorMail">Napisz do nas</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="section contact" id="kontakt">
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <p class="kicker">Kontakt</p>
+      <h2 class="h2 h2--light">Zagraj<br><em>z pasją!</em></h2>
+      <ul class="contact__list" id="contactList"></ul>
+      <a class="btn btn--fb magnet" id="fbLink2" target="_blank" rel="noopener">Znajdź nas na Facebooku</a>
+    </div>
+    <div class="fbcard reveal tilt">
+      <span class="fbcard__f" aria-hidden="true">f</span>
+      <h3>Bądź na bieżąco!</h3>
+      <p>Aktualności, komunikaty i informacje z życia klubu znajdziesz na naszym Facebooku.</p>
+      <strong>MLKS „Victoria” Jelcz-Laskowice</strong>
+    </div>
+    <div class="contact__map reveal"><iframe id="map" title="Mapa: Jelcz-Laskowice" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <img src="img/logo.webp" alt="" width="56" height="56">
+  <p>© <span id="year"></span> MLKS „Victoria” Jelcz-Laskowice · Tenis stołowy</p>
+  <a href="#start">Do góry ↑</a>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__x" aria-label="Zamknij">×</button>
+    <p class="modal__meta"></p>
+    <h3 id="modalTitle"></h3>
+    <div class="modal__body"></div>
+  </div>
+</div>
+
+<div class="cursor-ball" aria-hidden="true"></div>
+
+<script src="dane.js?v=5"></script>
+<script src="liga.js?v=5"></script>
+<script src="app.js?v=8"></script>
+</body>
+</html>
