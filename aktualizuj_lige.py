@@ -8,6 +8,7 @@ Strona ligi nie pozwala na pobieranie z przeglądarki (brak CORS), dlatego dane 
 """
 import html, json, re, sys, time, urllib.request
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -140,7 +141,7 @@ def main():
         p["druzyny"] = [t["nazwa"] for t in teams if p["imie"] in t["sklad"]]
 
     data = {
-        "aktualizacja": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "aktualizacja": datetime.now(ZoneInfo("Europe/Warsaw")).strftime("%Y-%m-%d %H:%M"),
         "zrodlo": f"{BASE}?action=club&id={CLUB_ID}",
         "klub": {k: field(club, label) for k, label in [("email", "Adres e-mail:"), ("telefon", "Numer telefonu komórkowego:"), ("osoba", "Osoba kontaktowa:")]},
         "druzyny": teams,
