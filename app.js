@@ -232,11 +232,11 @@ const SLAMS = [[.03, .13, "JEDNA PIŁKA."], [.13, .23, "JEDEN CEL."], [.76, .87,
 const SUBS = [[0, "Koncentracja. Hala cichnie."], [.22, "Zamach — rakietka schodzi pod piłkę."], [P_HIT - .012, "KONTAKT! Rakietka „szczotkuje” piłkę: topspin."],
   [.5, "Piłka wiruje ponad 100 razy na sekundę."], [.66, "Odbicie… i piłka ucieka z gry."], [.78, "Punkt dla Victorii!"], [.88, ""]];
 
-const frames = [];  // 4 MB klatek — wczytywane dopiero, gdy scena akcji jest blisko
+const frames = [];  // co druga klatka (1,5 MB) — wczytywane dopiero, gdy scena akcji jest blisko
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  for (let i = 0; i < NF; i++) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp` });
+  for (let i = 0; i < NF; i += 2) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp` });
 }, { rootMargin: "700px 0px" }).observe(act);
 let zNow = 1;
 const tint = document.createElement("canvas"), tg = tint.getContext("2d");
