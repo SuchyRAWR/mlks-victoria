@@ -237,7 +237,7 @@ const frames = [], lot = [];  // co druga klatka (1,5 MB) — wczytywane dopiero
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  for (let i = LOT_A; i <= LOT_B; i += 2) lot[i] = Object.assign(new Image(), { src: `img/lot/${String(i).padStart(2, "0")}.webp?v=2` });
+  for (let i = LOT_A; i <= LOT_B; i += 2) lot[i] = Object.assign(new Image(), { src: `img/lot/${String(i).padStart(2, "0")}.webp?v=3` });
   for (let i = 0; i < NF; i += 2) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp?v=3` });
 }, { rootMargin: "700px 0px" }).observe(act);
 let zNow = 1;
