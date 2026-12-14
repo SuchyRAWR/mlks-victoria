@@ -204,7 +204,10 @@ requestAnimationFrame(heroFrame);
 
 /* ---------- SCENA AKCJI: zawodnik z banera, sterowany przewijaniem ---------- */
 const act = $(".action"), ac = $(".action__canvas"), x = ac.getContext("2d"), endCard = $(".action__end");
-const P_HIT = .42, FREEZE = .025, P_OUT = P_HIT + FREEZE;
+const P_HIT = .42, FREEZE = .025, P_OUT = P_HIT + FREEZE, P_CUT = .48, P_BACK = .8;
+// ujęcie 2: lot piłki nad stołem (klip z lokalnego modelu LTX, co druga klatka), przewijane od P_CUT do P_BACK
+const LOT_A = 6, LOT_B = 90, LOT_BOUNCE = 48; // piłka przelatuje nad siatką (kl. ~12) i spada po stronie rywala (kl. 48)
+const P_BOUNCE = P_CUT + (P_BACK - P_CUT) * (LOT_BOUNCE - LOT_A) / (LOT_B - LOT_A);
 const keys = (arr, p) => {
   let i = 0; while (i < arr.length - 2 && p > arr[i + 1][0]) i++;
   const a = arr[i], b = arr[i + 1], t = smooth(clamp((p - a[0]) / (b[0] - a[0])));
@@ -214,29 +217,28 @@ const rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s 
 
 // klatki forhendu: klip 1152×768 z lokalnego modelu wideo (LTX), zawodnik wycięty z tła w każdej klatce
 const NF = 97, F_HIT = 40, FS = .846, FX = -10 / FS, FY = 40 - 70 / FS, FW = 768 / FS, FH = 512 / FS; // klatka 768×512 → współrzędne świata
-const FRAMES = [[0, 0], [.2, 0], [.39, 36], [P_HIT, F_HIT], [P_OUT, F_HIT], [.53, 72], [.84, 72], [.88, F_HIT], [1, F_HIT]];
+const FRAMES = [[0, 0], [.2, 0], [.39, 36], [P_HIT, F_HIT], [P_OUT, F_HIT], [P_CUT, 60], [P_BACK, 70], [.84, 70], [.88, F_HIT], [1, F_HIT]];
 const frameAt = p => keys(FRAMES, p)[0];
 const HIT = [625, 330]; // rakietka w pozie z banera = moment uderzenia
-const BOUNCE = [2050, 498], BOOM = [2750, 330];
 const arcPt = (a, b, h, s) => [lerp(a[0], b[0], s), lerp(a[1], b[1], s) - 4 * h * s * (1 - s)];
 function ball(p) {
-  if (p < .14 || p > .76) return null;
+  if (p < .14 || p >= P_CUT) return null;
   if (p < P_HIT) { const s = (p - .14) / (P_HIT - .14); return { pos: arcPt([1750, 140], HIT, 90, smooth(s) * .3 + s * .7), r: lerp(4, 11, s) }; }
   if (p < P_OUT) return { pos: HIT, r: 11 };
-  if (p < .62) return { pos: arcPt(HIT, BOUNCE, 230, (p - P_OUT) / (.62 - P_OUT)), r: lerp(11, 9, (p - P_OUT) / .2) };
-  return { pos: arcPt(BOUNCE, BOOM, 70, (p - .62) / .14), r: 9 };
+  return { pos: arcPt(HIT, [HIT[0] + 1100, HIT[1] - 40], 110, (p - P_OUT) / (P_CUT - P_OUT)), r: 11 };
 }
 const CAM = [[0, 330, 290, .82], [.12, 380, 300, 1], [.3, 420, 360, 1.25], [.38, 500, 330, 1.5], [P_HIT - .012, HIT[0] - 30, HIT[1], 2.2], [P_OUT, HIT[0], HIT[1], 2.4],
-  [.5, 470, 235, 1.1], [.54, 520, 245, 1.05], [.6, 1750, 380, 1], [.7, 2250, 360, 1.05], [.77, 2650, 335, 1.25], [.86, 580, 300, 1], [1, 560, 300, .95]];
-const SLAMS = [[.03, .13, "JEDNA PIŁKA."], [.13, .23, "JEDEN CEL."], [.76, .87, "PUNKT!"]];
+  [.47, 760, 310, 1.6], [P_CUT, 900, 300, 1.7], [P_BACK, 560, 300, 1.05], [.86, 580, 300, 1], [1, 560, 300, .95]];
+const SLAMS = [[.03, .13, "JEDNA PIŁKA."], [.13, .23, "JEDEN CEL."], [P_BACK - .07, P_BACK + .05, "PUNKT!"]];
 const SUBS = [[0, "Koncentracja. Hala cichnie."], [.22, "Zamach — rakietka schodzi pod piłkę."], [P_HIT - .012, "KONTAKT! Rakietka „szczotkuje” piłkę: topspin."],
-  [.5, "Piłka wiruje ponad 100 razy na sekundę."], [.66, "Odbicie… i piłka ucieka z gry."], [.78, "Punkt dla Victorii!"], [.88, ""]];
+  [P_CUT, "Piłka z rotacją przelatuje nad siatką…"], [P_BOUNCE, "…i spada po stronie rywala. Nie do odebrania!"], [P_BACK - .07, "Punkt dla Victorii!"], [.88, ""]];
 
-const frames = [];  // co druga klatka (1,5 MB) — wczytywane dopiero, gdy scena akcji jest blisko
+const frames = [], lot = [];  // co druga klatka (1,5 MB) — wczytywane dopiero, gdy scena akcji jest blisko
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  for (let i = 0; i < NF; i += 2) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp` });
+  for (let i = LOT_A; i <= LOT_B; i += 2) lot[i] = Object.assign(new Image(), { src: `img/lot/${String(i).padStart(2, "0")}.webp?v=2` });
+  for (let i = 0; i < NF; i += 2) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp?v=3` });
 }, { rootMargin: "700px 0px" }).observe(act);
 let zNow = 1;
 const tint = document.createElement("canvas"), tg = tint.getContext("2d");
@@ -246,6 +248,18 @@ const grain = (() => { const c = document.createElement("canvas"); c.width = c.h
 function frame(f) { // najbliższa wczytana klatka
   for (let d = 0; d < NF; d++) for (const i of [Math.round(f) - d, Math.round(f) + d]) { const im = frames[i]; if (im && im.complete && im.naturalWidth) return im; }
   return null;
+}
+function drawLot(p, w, h) { // ujęcie 2 na cały ekran, z lekkim najazdem kamery
+  const k = clamp((p - P_CUT) / (P_BACK - P_CUT)), f = Math.round(lerp(LOT_A, LOT_B, k) / 2) * 2;
+  let im = null; for (let d = 0; d < 97 && !im; d += 2) for (const i of [f - d, f + d]) { const c = lot[i]; if (c && c.complete && c.naturalWidth) { im = c; break; } }
+  x.fillStyle = "#03091a"; x.fillRect(0, 0, w, h); if (!im) return;
+  const cover = Math.max(w / im.naturalWidth, h / im.naturalHeight), push = 1.04 + k * .06;
+  if (w < h) { // ekran pionowy: tło z rozmytej klatki, cała klatka na szerokość, żeby piłka nie uciekła z kadru
+    const bw = im.naturalWidth * cover, bh = im.naturalHeight * cover;
+    x.filter = "blur(18px) brightness(.45)"; x.drawImage(im, (w - bw) / 2, (h - bh) / 2, bw, bh); x.filter = "none";
+    const sc = w / im.naturalWidth * 1.15 * push, iw = im.naturalWidth * sc, ih = im.naturalHeight * sc;
+    x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
+  } else { const sc = cover * push, iw = im.naturalWidth * sc, ih = im.naturalHeight * sc; x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); }
 }
 function drawFrame(f, alpha = 1, glow = true, dx = 0) {
   const im = frame(f); if (!im) return;
@@ -275,7 +289,7 @@ function actionScene(p, t) {
   const w = ac.clientWidth, h = ac.clientHeight, dpr = Math.min(devicePixelRatio, 2);
   if (ac.width !== Math.round(w * dpr) || ac.height !== Math.round(h * dpr)) { ac.width = Math.round(w * dpr); ac.height = Math.round(h * dpr); }
   x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const impact = clamp(1 - Math.abs(p - P_HIT) / .03), boom = clamp(1 - Math.abs(p - .755) / .025);
+  const impact = clamp(1 - Math.abs(p - P_HIT) / .03), boom = clamp(1 - Math.abs(p - (P_BACK - .07)) / .02), inB = p >= P_CUT && p < P_BACK;
   const lights = clamp(p / .05) * (p < .05 && rnd(Math.floor(t / 60)) > .7 ? .4 : 1);
 
   // tło hali
@@ -313,50 +327,39 @@ function actionScene(p, t) {
   x.fillStyle = "#fff"; x.fillRect(1588, 426, 26, 6);
 
   // rozmycie przy szybkiej panoramie
-  drawPlayer(p, t, impact * 14 + Math.min(Math.abs(vel) / 10, 10), vel);
+  drawPlayer(p, t, impact * 6 + Math.min(Math.abs(vel) / 10, 10), vel);
 
-  // piłka: smuga, rotacja, błysk
+  // piłka: przed uderzeniem lekka smuga, po uderzeniu wydłużona smuga ruchu
   const B = ball(p);
   if (B) {
-    const after = p >= P_HIT;
-    for (let i = 16; i > 0; i--) {
-      const q = ball(p - i * .0035); if (!q || (after && p - i * .0035 < P_OUT)) continue;
-      const k = 1 - i / 16; x.fillStyle = after ? `rgba(255,${80 + 120 * k},${40 * k},${k * .6})` : `rgba(255,255,255,${k * .3})`;
-      x.beginPath(); x.arc(...q.pos, q.r * (.4 + .6 * k), 0, 7); x.fill();
+    const after = p >= P_OUT, prev = ball(p - .006);
+    if (prev && (after ? p - .006 >= P_OUT : p < P_HIT)) {
+      const g = x.createLinearGradient(...prev.pos, ...B.pos); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, `rgba(255,255,255,${after ? .75 : .35})`);
+      x.strokeStyle = g; x.lineCap = "round"; x.lineWidth = B.r * 1.7; x.beginPath(); x.moveTo(...prev.pos); x.lineTo(...B.pos); x.stroke();
     }
-    if (after) { const g = x.createRadialGradient(...B.pos, 0, ...B.pos, 40); g.addColorStop(0, "rgba(255,120,60,.55)"); g.addColorStop(1, "rgba(255,60,30,0)"); x.fillStyle = g; x.beginPath(); x.arc(...B.pos, 40, 0, 7); x.fill(); }
-    const spin = after ? t / 18 : p * 30;
-    drawBall(x, ...B.pos, B.r, -spin);
-    if (p >= P_HIT && p < P_OUT + .005) { // bullet-time: pierścienie wokół zamrożonej piłki
-      for (let k = 0; k < 3; k++) { x.save(); x.translate(...B.pos); x.rotate(t / (300 + k * 120) * (k % 2 ? -1 : 1)); x.scale(1, .35 + k * .1);
-        x.strokeStyle = `rgba(255,255,255,${.7 - k * .2})`; x.lineWidth = 2 / z * 2; x.setLineDash([14, 10]); x.beginPath(); x.arc(0, 0, 30 + k * 16, 0, 7); x.stroke(); x.restore(); }
-      x.setLineDash([]);
-    }
-    if (p >= P_OUT && p < .64) { x.save(); x.font = "700 14px Inter, sans-serif"; x.fillStyle = "#fff"; x.fillText(`${Math.round(90 + (p - P_HIT) * 400)} obr/s ↻`, B.pos[0] + 22, B.pos[1] - 18); x.restore(); }
+    drawBall(x, ...B.pos, B.r, -(after ? t / 18 : p * 30));
   }
-  // odbicie na stole
-  const bk = clamp((p - .62) / .05); if (bk > 0 && bk < 1) { x.strokeStyle = `rgba(255,255,255,${1 - bk})`; x.lineWidth = 3; x.beginPath(); x.ellipse(BOUNCE[0], 505, 20 + bk * 80, 4 + bk * 10, 0, 0, 7); x.stroke(); }
-  // fale uderzeniowe i iskry przy kontakcie
-  if (p >= P_HIT && p < P_HIT + .09) {
-    const k = (p - P_HIT) / .09;
-    for (let r = 0; r < 3; r++) { const kk = clamp(k * 1.4 - r * .15); if (kk <= 0 || kk >= 1) continue; x.strokeStyle = `rgba(255,${200 - r * 60},${180 - r * 60},${1 - kk})`; x.lineWidth = 6 * (1 - kk) + 1; x.beginPath(); x.arc(...HIT, 10 + kk * 260, 0, 7); x.stroke(); }
-    for (let i = 0; i < 46; i++) {
-      const a = rnd(i) * Math.PI * 2, sp = 120 + rnd(i + 50) * 420, d = sp * k, px = HIT[0] + Math.cos(a) * d, py = HIT[1] + Math.sin(a) * d + 300 * k * k;
-      x.strokeStyle = i % 3 ? `rgba(255,${180 + rnd(i) * 75},80,${1 - k})` : `rgba(255,255,255,${1 - k})`; x.lineWidth = 2.5;
-      x.beginPath(); x.moveTo(px, py); x.lineTo(px - Math.cos(a) * 22 * (1 - k), py - Math.sin(a) * 22 * (1 - k)); x.stroke();
+  if (p >= P_HIT - .006 && p < P_HIT + .07) {
+    const k = clamp((p - P_HIT + .006) / .076), a = Math.sin(Math.PI * clamp(k * 1.6));
+    x.save(); x.globalCompositeOperation = "lighter";
+    const fl = x.createRadialGradient(...HIT, 0, ...HIT, 90); fl.addColorStop(0, `rgba(255,255,255,${a})`); fl.addColorStop(.25, `rgba(255,190,170,${a * .5})`); fl.addColorStop(1, "rgba(255,80,60,0)");
+    x.fillStyle = fl; x.beginPath(); x.arc(...HIT, 90, 0, 7); x.fill();
+    x.translate(...HIT); x.scale(1, .025);
+    const st = x.createRadialGradient(0, 0, 0, 0, 0, 900); st.addColorStop(0, `rgba(190,215,255,${a * .9})`); st.addColorStop(1, "rgba(120,160,255,0)");
+    x.fillStyle = st; x.beginPath(); x.arc(0, 0, 900, 0, 7); x.fill(); x.restore();
+    const kr = clamp((p - P_HIT) / .05);
+    if (kr > 0 && kr < 1) { x.strokeStyle = `rgba(255,255,255,${(1 - kr) * .8})`; x.lineWidth = 3 * (1 - kr) + .5; x.beginPath(); x.arc(...HIT, 14 + kr * 150, 0, 7); x.stroke(); }
+    if (kr > 0) for (let i = 0; i < 12; i++) {
+      const an = -.9 + rnd(i) * 1.8, d = (60 + rnd(i + 50) * 160) * kr, px = HIT[0] + Math.cos(an) * d, py = HIT[1] + Math.sin(an) * d + 120 * kr * kr;
+      x.strokeStyle = `rgba(255,${200 + rnd(i) * 55},${150 + rnd(i + 9) * 80},${1 - kr})`; x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px - Math.cos(an) * 14 * (1 - kr), py - Math.sin(an) * 14 * (1 - kr)); x.stroke();
     }
   }
-  // eksplozja piłki = punkt
-  if (p > .74 && p < .84) {
-    const k = (p - .74) / .1;
-    const g = x.createRadialGradient(...BOOM, 0, ...BOOM, 60 + k * 500); g.addColorStop(0, `rgba(255,240,220,${1 - k})`); g.addColorStop(.3, `rgba(255,60,40,${(1 - k) * .7})`); g.addColorStop(1, "rgba(227,20,31,0)");
-    x.fillStyle = g; x.beginPath(); x.arc(...BOOM, 60 + k * 500, 0, 7); x.fill();
-    for (let i = 0; i < 30; i++) { const a = rnd(i + 9) * Math.PI * 2, d = k * (200 + rnd(i + 3) * 500); x.fillStyle = `rgba(255,255,255,${1 - k})`; x.beginPath(); x.arc(BOOM[0] + Math.cos(a) * d, BOOM[1] + Math.sin(a) * d, 4 * (1 - k) + 1, 0, 7); x.fill(); }
-  }
+  if (inB) { x.setTransform(dpr, 0, 0, dpr, 0, 0); drawLot(p, w, h); }
 
   // ekran: linie prędkości, pył, kolorowa poświata
   x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const speed = clamp((p - P_OUT) / .02) * clamp((.76 - p) / .04) + clamp(Math.abs(vel) / 120);
+  const speed = clamp((p - P_OUT) / .02) * clamp((P_CUT - p) / .01) + (inB ? 0 : clamp(Math.abs(vel) / 120));
   if (speed > 0) for (let i = 0; i < 46; i++) {
     const y = rnd(i + 200) * h, len = 80 + rnd(i + 300) * 260, xx = ((rnd(i + 400) * w * 2 - t * (1.2 + rnd(i) * 1.6)) % (w * 1.5) + w * 1.5) % (w * 1.5) - len;
     x.fillStyle = `rgba(255,255,255,${speed * .35 * rnd(i + 500)})`; x.fillRect(xx, y, len, 1 + rnd(i + 600) * 2);
@@ -365,7 +368,9 @@ function actionScene(p, t) {
     const px = (rnd(i + 700) * w + t * .01 * (1 + rnd(i))) % w, py = (rnd(i + 800) * h - t * .015 * rnd(i + 1) + h * 10) % h;
     x.fillStyle = `rgba(200,220,255,${.25 * lights * rnd(i + 900)})`; x.beginPath(); x.arc(px, py, 1 + rnd(i + 950) * 1.6, 0, 7); x.fill();
   }
-  if (impact > 0) { x.fillStyle = `rgba(255,255,255,${impact ** 3 * .85})`; x.fillRect(0, 0, w, h); }
+  if (impact > 0) { x.fillStyle = `rgba(255,255,255,${impact ** 4 * .55})`; x.fillRect(0, 0, w, h); }
+  const cutF = clamp(1 - Math.abs(p - P_CUT) / .006) + clamp(1 - Math.abs(p - P_BACK) / .006); // błysk na cięciu
+  if (cutF > 0) { x.fillStyle = `rgba(255,255,255,${cutF * .7})`; x.fillRect(0, 0, w, h); }
   if (boom > 0) { x.fillStyle = `rgba(227,20,31,${boom * .35})`; x.fillRect(0, 0, w, h); }
   if (lights < 1) { x.fillStyle = `rgba(0,0,0,${(1 - lights) * .85})`; x.fillRect(0, 0, w, h); }
 
@@ -376,11 +381,6 @@ function actionScene(p, t) {
     x.save(); x.translate(w / 2, h * .5); x.scale(sc, sc); x.rotate(-.06); x.globalAlpha = al; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = `italic 900 ${Math.min(w * .14, 170)}px 'Barlow Condensed', Impact, sans-serif`;
     x.fillStyle = txt === "PUNKT!" ? "#e3141f" : "#fff"; x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 30; x.fillText(txt, 0, 0); x.restore();
-  }
-  if (p >= P_HIT - .004 && p < P_OUT + .02) { // komiksowe „TOK!”
-    const k = clamp((p - P_HIT + .004) / .01);
-    x.save(); x.translate(w * .5 + 140, h * .5 - 120); x.rotate(-.18); x.scale(.6 + .4 * k, .6 + .4 * k);
-    x.font = "italic 900 110px 'Barlow Condensed', Impact"; x.textAlign = "center"; x.lineWidth = 10; x.strokeStyle = "#0b1f44"; x.strokeText("TOK!", 0, 0); x.fillStyle = "#ffd84d"; x.fillText("TOK!", 0, 0); x.restore();
   }
 
   // ziarno filmu + winieta
@@ -396,8 +396,8 @@ function actionScene(p, t) {
     x.fillStyle = Math.floor(t / 500) % 2 ? "#e3141f" : "rgba(227,20,31,.3)"; x.beginPath(); x.arc(28, bar / 2, 6, 0, 7); x.fill();
     const fr = Math.floor(p * 12 * 25);
     x.fillStyle = "#fff"; x.fillText(`REC  00:00:${String(Math.floor(fr / 25)).padStart(2, "0")}:${String(fr % 25).padStart(2, "0")}`, 44, bar / 2);
-    x.textAlign = "right"; x.fillStyle = p > .26 && p < .56 ? "#ffd84d" : "rgba(255,255,255,.6)";
-    x.fillText(p >= P_HIT && p < P_OUT ? "❚❚ FREEZE" : p > .26 && p < .56 ? "SLOW-MO 0.25×" : "1.0×", w - 24, bar / 2);
+    x.textAlign = "right"; x.fillStyle = p > .26 && p < P_BACK ? "#ffd84d" : "rgba(255,255,255,.6)";
+    x.fillText(p >= P_HIT && p < P_OUT ? "❚❚ FREEZE" : p > .26 && p < P_BACK ? "SLOW-MO 0.25×" : "1.0×", w - 24, bar / 2);
     let sub = ""; for (const [a, s] of SUBS) if (p >= a) sub = s;
     x.textAlign = "center"; x.font = `500 ${Math.max(14, Math.min(20, w / 50))}px Inter, sans-serif`; x.fillStyle = "#fff"; x.fillText(sub, w / 2, h - bar / 2);
   }
