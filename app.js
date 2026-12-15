@@ -282,7 +282,7 @@ function drawBall(ctx, x, y, r, rot = 0, alpha = 1) {
   ctx.beginPath(); ctx.arc(0, 0, r * .62, -.9, .9); ctx.stroke(); // „logo” na piłce pokazuje rotację
   ctx.restore();
 }
-const PAD_R = 34, G = 1400, E_WALL = .82, E_PAD = 1.05;
+const PAD_R = 24, G = 1400, E_WALL = .82, E_PAD = 1.05;
 const balls = Array.from({ length: matchMedia("(max-width:700px)").matches ? 4 : 6 }, (_, i) => ({
   x: 0, y: 0, vx: (Math.random() - .5) * 500, vy: -300 - Math.random() * 500, r: 11 + Math.random() * 7, a: Math.random() * 6, spin: (Math.random() - .5) * 8, seed: i
 }));
