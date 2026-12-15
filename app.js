@@ -264,11 +264,6 @@ if (!reduced && matchMedia("(hover:hover)").matches) {
     $$(".magnet").forEach(b => { if (b !== m) b.style.transform = ""; });
     if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; }
   });
-  const cb = $(".cursor-ball");
-  let cx = 0, cy = 0, tx = 0, ty = 0;
-  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cb.classList.toggle("is-on", !$(".hero.is-paddle")); cb.classList.toggle("is-big", !!e.target.closest?.("a,button,.card")); });
-  document.addEventListener("pointerleave", () => cb.classList.remove("is-on"));
-  (function loop() { cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2); cb.style.translate = `${cx - cb.offsetWidth / 2}px ${cy - cb.offsetHeight / 2}px`; requestAnimationFrame(loop); })();
 }
 
 /* ---------- HERO: piłeczki do odbijania paletką (kursor = paletka) ---------- */

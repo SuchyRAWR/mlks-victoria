@@ -224,16 +224,9 @@ td.pkt{font-family:var(--head);font-weight:900;font-size:1.3rem;color:var(--red)
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.is-in{opacity:1;transform:none}
 
-/* cursor ball */
-.cursor-ball{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e8e8e8 55%,#b5b5b5);box-shadow:0 4px 10px rgba(0,0,0,.35);pointer-events:none;z-index:90;opacity:0;transition:opacity .3s,width .2s,height .2s}
-.cursor-ball.is-on{opacity:1}
-.cursor-ball.is-big{width:40px;height:40px}
-@media (hover:none){.cursor-ball{display:none}}
-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.split .ch,.table__wrap tbody tr{opacity:1!important;transform:none!important}
-  .cursor-ball{display:none}
 }
 .hero .kicker{color:#ffd1d3;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 
