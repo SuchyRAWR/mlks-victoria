@@ -446,3 +446,11 @@ td.pkt{font-family:var(--head);font-weight:900;font-size:1.3rem;color:var(--red)
 .lv p{font-size:.82rem;opacity:.8;margin-top:.5rem;line-height:1.45}
 .lv--green{--c:#1fa64a;--c2:#5fd98a}.lv--blue{--c:#1f6fe0;--c2:#8fb8ff}.lv--red{--c:var(--red);--c2:var(--red2)}.lv--black{--c:#151515;--c2:#cfd6e6}
 .kidsec__cta{margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* zgoda na wizerunek, przyciski oferty i grafiki */
+.consent{border:1px solid rgba(11,31,68,.15);color:var(--muted);border-radius:12px;padding:.8rem 1rem;margin:.4rem 0 .8rem;display:grid;gap:.35rem}
+.consent legend{padding:0 .4rem;font-weight:600;font-size:.9rem}
+.consent legend small{font-weight:400;opacity:.7}
+.consent a{font-size:.85rem;color:var(--navy)}
+.cta-box__btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.modal__actions:not(:empty){margin-top:1.4rem}

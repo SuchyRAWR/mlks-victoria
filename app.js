@@ -45,10 +45,16 @@ const report = m => {
   const lines = r.poj.map(p => `${won(p) ? "✔" : "✖"} ${p.nasi.join(" / ")} – ${p.rywale.join(" / ")}  ${p.wynik}${p.sety ? ` (${p.sety})` : ""}`);
   return `${best ? `Wygrane pojedynki: ${best}.\n\n` : ""}Pojedynki:\n${lines.join("\n")}\n\n`;
 };
+const bestOf = m => { // najlepsi zawodnicy meczu: [nazwisko, wygrane single, wygrane deble]
+  const r = REL[m.id]; if (!r) return [];
+  const t = {}; r.poj.filter(won).forEach(p => p.nasi.forEach(n => { const x = t[n] ||= [0, 0]; x[p.nasi.length > 1 ? 1 : 0]++; }));
+  return Object.entries(t).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]).slice(0, 3).map(([n, [sw, dw]]) => [n, sw, dw]);
+};
 const autoNews = LG.druzyny.flatMap(t => t.mecze.filter(m => m.wynik).map(m => {
   const { our, their, opp } = score(m);
   return { data: m.termin.slice(0, 10), kategoria: "Rozgrywki", tytul: `${short(t.nazwa)} ${verb(our, their)} ${our}:${their} z ${opp}`,
-    tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\n${report(m)}Wynik z serwisu ligowego DOZTS.` };
+    tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\n${report(m)}Wynik z serwisu ligowego DOZTS.`,
+    grafika: { team: short(t.nazwa), opp, our, their, liga: t.liga, kolejka: m.kolejka, data: m.termin.slice(0, 10), best: bestOf(m) } };
 })).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
 
 let news = [];
@@ -233,7 +239,42 @@ const openNews = i => {
   $("#modalTitle").textContent = n.tytul;
   $(".modal__body", modal).textContent = n.tresc;
   $(".modal__box", modal).classList.remove("modal__box--wide");
+  $(".modal__actions", modal).innerHTML = n.grafika ? `<button class="btn btn--red btn--sm" id="fbImg">Pobierz grafikę na Facebooka</button>` : "";
+  if (n.grafika) $("#fbImg").onclick = () => fbGraphic(n.grafika);
   modal.hidden = false; $(".modal__x", modal).focus();
+};
+/* grafika 1080×1080 z wynikiem meczu, rysowana w przeglądarce */
+const fbGraphic = async g => {
+  await Promise.all(["900 italic 80px 'Barlow Condensed'", "600 30px 'Barlow Condensed'", "500 30px Inter"].map(f => document.fonts.load(f)));
+  const logo = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "img/logo.webp"; });
+  const S = 1080, c = document.createElement("canvas"); c.width = c.height = S;
+  const x = c.getContext("2d"), H = (w, sz) => `${w} ${sz}px 'Barlow Condensed', Impact, sans-serif`;
+  const bg = x.createRadialGradient(780, 260, 60, 540, 540, 900);
+  bg.addColorStop(0, "#183a7a"); bg.addColorStop(.5, "#0b1f44"); bg.addColorStop(1, "#06122b");
+  x.fillStyle = bg; x.fillRect(0, 0, S, S);
+  x.save(); x.translate(-60, 0); x.rotate(.49); x.fillStyle = "#e3141f"; x.fillRect(0, -300, 70, 1700); x.globalAlpha = .55; x.fillRect(110, -300, 22, 1700); x.restore();
+  x.save(); x.beginPath(); x.arc(940, 140, 92, 0, 7); x.fillStyle = "#fff"; x.fill(); x.clip(); x.drawImage(logo, 848, 48, 184, 184); x.restore();
+  const res = g.our > g.their ? "Wygrana!" : g.our < g.their ? "Porażka" : "Remis";
+  x.fillStyle = "#ffd1d3"; x.font = H(600, 30); x.letterSpacing = "6px";
+  x.fillText(`${g.liga} · kolejka ${g.kolejka}`.toUpperCase(), 150, 120); x.letterSpacing = "0px";
+  x.fillStyle = "#fff"; x.font = H("900 italic", 120); x.fillText(res.toUpperCase(), 150, 250);
+  x.font = H("900 italic", 330); x.fillStyle = "#fff"; x.fillText(String(g.our), 150, 560);
+  const wO = x.measureText(String(g.our)).width; x.fillStyle = "#ff3b30"; x.fillText(":", 160 + wO, 545);
+  x.fillStyle = "#fff"; x.fillText(String(g.their), 230 + wO, 560);
+  x.font = H("900 italic", 58); x.fillStyle = "#fff"; x.fillText(g.team.toUpperCase(), 150, 650);
+  x.font = H(600, 40); x.fillStyle = "rgba(255,255,255,.75)";
+  let opp = "vs " + g.opp; while (x.measureText(opp).width > 820) opp = opp.slice(0, -2) + "…";
+  x.fillText(opp, 150, 705);
+  if (g.best.length) {
+    x.fillStyle = "rgba(255,255,255,.08)"; x.beginPath(); x.roundRect(150, 760, 820, 84 + g.best.length * 52, 24); x.fill();
+    x.fillStyle = "#ff3b30"; x.font = H(600, 28); x.letterSpacing = "5px"; x.fillText("NAJLEPSI W MECZU", 186, 806); x.letterSpacing = "0px";
+    g.best.forEach(([n, sw, dw], i) => {
+      x.fillStyle = "#fff"; x.font = "600 34px Inter, sans-serif"; x.fillText(n, 186, 862 + i * 52);
+      x.font = H("900 italic", 40); x.textAlign = "right"; x.fillText(`${sw}${dw ? ` + ${dw} debel` : ""}`, 934, 862 + i * 52); x.textAlign = "left";
+    });
+  }
+  x.fillStyle = "rgba(255,255,255,.55)"; x.font = "500 24px Inter, sans-serif"; x.fillText(`${fmtDate(g.data)} · suchyrawr.github.io/mlks-victoria`, 150, 1040);
+  const a = document.createElement("a"); a.download = `victoria_${g.data}_${g.our}-${g.their}.png`; a.href = c.toDataURL("image/png"); a.click();
 };
 const closeModal = () => { modal.hidden = true; lastFocus?.focus(); };
 $("#newsGrid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openNews(+c.dataset.i); });
@@ -293,7 +334,8 @@ $("#signupForm").addEventListener("submit", async e => {
   if (!f.checkValidity()) { say("Uzupełnij wymagane pola i zaznacz zgodę."); f.reportValidity(); return; }
   const d = new FormData(f);
   if (d.get("botcheck")) return; // pułapka na boty: ukryte pole wypełniają tylko automaty
-  const body = `Zgłoszenie na trening\n\nUczestnik: ${d.get("imie")}\nWiek: ${d.get("wiek")}\nGrupa: ${d.get("grupa")}\nTelefon: ${d.get("telefon")}\nE-mail: ${d.get("email")}\nUwagi: ${d.get("uwagi")}`;
+  const wiz = [d.get("wiz_www") && "strona internetowa klubu", d.get("wiz_fb") && "Facebook klubu"].filter(Boolean).join(", ") || "brak zgody";
+  const body = `Zgłoszenie na trening\n\nUczestnik: ${d.get("imie")}\nWiek: ${d.get("wiek")}\nGrupa: ${d.get("grupa")}\nTelefon: ${d.get("telefon")}\nE-mail: ${d.get("email")}\nUwagi: ${d.get("uwagi")}\nZgoda na publikację wizerunku: ${wiz}`;
   const subject = "Zapis na trening — " + d.get("imie");
   if (!K.formularzKlucz) {
     location.href = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -305,7 +347,7 @@ $("#signupForm").addEventListener("submit", async e => {
     const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ access_key: K.formularzKlucz, subject, from_name: "Strona MLKS Victoria", replyto: d.get("email") || undefined,
-        "Uczestnik": d.get("imie"), "Wiek": d.get("wiek"), "Grupa": d.get("grupa"), "Telefon": d.get("telefon"), "E-mail": d.get("email"), "Uwagi": d.get("uwagi") })
+        "Uczestnik": d.get("imie"), "Wiek": d.get("wiek"), "Grupa": d.get("grupa"), "Telefon": d.get("telefon"), "E-mail": d.get("email"), "Uwagi": d.get("uwagi"), "Zgoda na wizerunek": wiz })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.success) throw new Error(j.message || r.status);
