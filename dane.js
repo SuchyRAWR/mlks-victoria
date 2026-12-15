@@ -49,6 +49,17 @@ window.DANE = {
 
   // Sponsorzy: logo opcjonalnie "img/sponsor.png", link opcjonalnie
   // Galeria: pliki w img/galeria/ (NN.webp = duże, NN_m.webp = miniatura). Zdjęcia z Facebooka klubu.
+  // Historia: zakończone sezony z serwisu DOZTS (liga.dozts.pl). Bieżący sezon strona dopisuje sama z danych ligi.
+  // m = miejsce na koniec sezonu ("" gdy nieznane). Nowy sezon dopisz NA GÓRĘ listy.
+  historia: [
+    { sezon: "2025/26", druzyny: [{ nr: "I", liga: "III liga wschód", m: "" }, { nr: "II", liga: "IV liga Wrocław", m: "" }, { nr: "III", liga: "VII liga Wrocław", m: "12" }] },
+    { sezon: "2024/25", druzyny: [{ nr: "I", liga: "III liga wschód", m: "11" }, { nr: "II", liga: "IV liga Wrocław", m: "9" }] },
+    { sezon: "2023/24", druzyny: [{ nr: "I", liga: "III liga wschód", m: "" }, { nr: "II", liga: "IV liga Wrocław", m: "7" }] },
+    { sezon: "2022/23", druzyny: [{ nr: "I", liga: "II liga", m: "" }, { nr: "II", liga: "III liga wschód", m: "4" }, { nr: "III", liga: "IV liga Wrocław", m: "10" }] },
+    { sezon: "2021/22", druzyny: [{ nr: "I", liga: "II liga", m: "" }, { nr: "II", liga: "III liga wschód", m: "7" }, { nr: "III", liga: "V liga Wrocław A", m: "" }] },
+    { sezon: "2016/17", druzyny: [{ nr: "I", liga: "II liga", m: "" }] }
+  ],
+
   galeria: [
     { plik: "01", w: 640, h: 358, opis: "Drużyny przed meczem ligowym" },
     { plik: "02", w: 640, h: 346, opis: "Zawodnicy Victorii i goście przed meczem" },

@@ -116,6 +116,19 @@ if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
       <dl class="potm__nums"><div><dt>Single</dt><dd>${sw}–${sl}</dd></div><div><dt>Debel</dt><dd>${dw}–${dl}</dd></div><div><dt>Skuteczność</dt><dd>${Math.round(pc * 100)}%</dd></div></dl>`;
   }
 }
+/* historia: oś sezonów; wysokość słupka = poziom ligi (II liga najwyżej) */
+{
+  const lvl = l => ({ II: 6, III: 5, IV: 4, V: 3, VI: 2, VII: 1 })[(l.match(/^([IVX]+) liga/) || [])[1]] || 1;
+  const now = { sezon: LG.druzyny.length ? "teraz" : "", druzyny: LG.druzyny.map(t => ({ nr: roman(t.nazwa), liga: t.liga, m: (t.tabela.find(r => ours(r.druzyna) && r.druzyna === t.nazwa) || {}).miejsce || "", live: true })) };
+  const y0 = +(LG.druzyny[0]?.mecze[0]?.termin || "").slice(0, 4), cur = y0 ? `${y0}/${String(y0 + 1).slice(2)}` : "";
+  const seasons = [...(now.druzyny.length ? [now] : []), ...(D.historia || [])];
+  $("#timeline").innerHTML = seasons.map(s => `<li class="season reveal${s.druzyny.some(d => lvl(d.liga) === 6) ? " season--top" : ""}">
+    <h3>${s.sezon === "teraz" ? `${esc(cur)} <small>trwa</small>` : esc(s.sezon)}</h3>
+    <div class="season__bars">${s.druzyny.map(d => `<div class="bar" style="--h:${lvl(d.liga)}" title="${esc(d.liga)}">
+      <span class="bar__fill">${d.m ? `<b>${esc(d.m)}.</b>` : ""}</span></div>`).join("")}</div>
+    <ul>${s.druzyny.map(d => `<li><b>${esc(d.nr)}</b> ${esc(d.liga)}${d.m ? ` · ${esc(d.m)}. miejsce${d.live ? " (obecnie)" : ""}` : ""}</li>`).join("")}</ul>
+  </li>`).join("");
+}
 const stats = $$(".stat");
 if (LG.zawodnicy.length) {
   [[LG.zawodnicy.length, "zawodników w lidze"], [LG.druzyny.length, "drużyny w rozgrywkach"]].forEach(([n, l], i) => { $("b", stats[i]).dataset.count = n; $("span", stats[i]).textContent = l; });
