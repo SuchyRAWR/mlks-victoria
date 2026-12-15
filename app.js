@@ -211,7 +211,7 @@ const ICON = {
   robot: '<rect x="10" y="16" width="20" height="20" rx="4"/><path d="M20 16V9M16 36v4M24 36v4"/><circle cx="20" cy="26" r="4"/><circle cx="40" cy="20" r="3"/>'
 };
 const helpMail = (subj, body) => `mailto:${K.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-$("#needs").innerHTML = W.potrzeby.map(n => {
+$("#needs").innerHTML = W.potrzeby.map((n, i) => {
   const p = n.cel ? Math.min(100, Math.round(100 * n.jest / n.cel)) : 0;
   const stan = n.jest > 0 ? `<b>${n.jest}</b> z ${n.cel} ${esc(n.jedn)}` : `Potrzebujemy: <b>${n.cel}</b> ${esc(n.jedn)} · bądź pierwszy!`;
   return `<article class="need reveal${n.pilne ? " need--hot" : ""}">
@@ -220,9 +220,11 @@ $("#needs").innerHTML = W.potrzeby.map(n => {
     <h4>${esc(n.tytul)}</h4><p>${esc(n.opis)}</p>
     <div class="need__bar" role="progressbar" aria-label="${esc(n.tytul)}: zebrano ${n.jest} z ${n.cel}" aria-valuemin="0" aria-valuemax="${n.cel}" aria-valuenow="${n.jest}"><i style="--p:${p}%"></i></div>
     <div class="need__stan">${stan}</div>
-    <a class="btn btn--red btn--sm" href="${esc(helpMail(`Chcę pomóc: ${n.tytul}`, `Dzień dobry,\n\nchcę pomóc w zbiórce „${n.tytul}”.\nMogę: \n\nPozdrawiam`))}">Chcę pomóc</a>
+    <div class="need__btns"><a class="btn btn--red btn--sm" href="${esc(helpMail(`Chcę pomóc: ${n.tytul}`, `Dzień dobry,\n\nchcę pomóc w zbiórce „${n.tytul}”.\nMogę: \n\nPozdrawiam`))}">Chcę pomóc</a>
+    <button type="button" class="btn btn--ghost btn--sm need__gfx" data-i="${i}" aria-label="Pobierz grafikę na Facebooka: ${esc(n.tytul)}">Grafika na FB</button></div>
   </article>`;
 }).join("");
+$$(".need__gfx").forEach(b => b.addEventListener("click", () => needGraphic(W.potrzeby[+b.dataset.i])));
 const konto = (W.konto || "").trim();
 $("#ways").innerHTML = [
   { t: "Przynieś sprzęt", d: "Nowy albo używany w dobrym stanie: piłki, rakietki, siatki, stół. Przekaż go trenerowi na treningu albo napisz, a ustalimy odbiór.", b: "Mam sprzęt", m: "Chcę przekazać sprzęt" },
@@ -281,9 +283,9 @@ const openNews = i => {
   if (n.grafika) $("#fbImg").onclick = () => fbGraphic(n.grafika);
   modal.hidden = false; $(".modal__x", modal).focus();
 };
-/* grafika 1080×1080 z wynikiem meczu, rysowana w przeglądarce */
-const fbGraphic = async g => {
-  await Promise.all(["900 italic 80px 'Barlow Condensed'", "600 30px 'Barlow Condensed'", "500 30px Inter"].map(f => document.fonts.load(f)));
+/* wspólne tło grafik 1080×1080 (wynik meczu, zbiórka): granat, czerwony pas, logo */
+const gfxBase = async () => {
+  await Promise.all(["900 italic 80px 'Barlow Condensed'", "600 30px 'Barlow Condensed'", "500 30px Inter", "600 30px Inter"].map(f => document.fonts.load(f)));
   const logo = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "img/logo.webp"; });
   const S = 1080, c = document.createElement("canvas"); c.width = c.height = S;
   const x = c.getContext("2d"), H = (w, sz) => `${w} ${sz}px 'Barlow Condensed', Impact, sans-serif`;
@@ -292,6 +294,12 @@ const fbGraphic = async g => {
   x.fillStyle = bg; x.fillRect(0, 0, S, S);
   x.save(); x.translate(-60, 0); x.rotate(.49); x.fillStyle = "#e3141f"; x.fillRect(0, -300, 70, 1700); x.globalAlpha = .55; x.fillRect(110, -300, 22, 1700); x.restore();
   x.save(); x.beginPath(); x.arc(940, 140, 92, 0, 7); x.fillStyle = "#fff"; x.fill(); x.clip(); x.drawImage(logo, 848, 48, 184, 184); x.restore();
+  return { c, x, H };
+};
+const savePng = (c, name) => { const a = document.createElement("a"); a.download = name; a.href = c.toDataURL("image/png"); a.click(); };
+/* grafika z wynikiem meczu, rysowana w przeglądarce */
+const fbGraphic = async g => {
+  const { c, x, H } = await gfxBase();
   const res = g.our > g.their ? "Wygrana!" : g.our < g.their ? "Porażka" : "Remis";
   x.fillStyle = "#ffd1d3"; x.font = H(600, 30); x.letterSpacing = "6px";
   x.fillText(`${g.liga} · kolejka ${g.kolejka}`.toUpperCase(), 150, 120); x.letterSpacing = "0px";
@@ -312,7 +320,45 @@ const fbGraphic = async g => {
     });
   }
   x.fillStyle = "rgba(255,255,255,.55)"; x.font = "500 24px Inter, sans-serif"; x.fillText(`${fmtDate(g.data)} · suchyrawr.github.io/mlks-victoria`, 150, 1040);
-  const a = document.createElement("a"); a.download = `victoria_${g.data}_${g.our}-${g.their}.png`; a.href = c.toDataURL("image/png"); a.click();
+  savePng(c, `victoria_${g.data}_${g.our}-${g.their}.png`);
+};
+/* grafika zbiórki: tytuł, opis i pasek postępu prosto z dane.js */
+const wrapText = (x, s, w) => s.split(" ").reduce((ls, word) => {
+  const t = ls.length ? ls[ls.length - 1] + " " + word : word;
+  if (ls.length && x.measureText(t).width <= w) ls[ls.length - 1] = t; else ls.push(word);
+  return ls;
+}, []);
+const needGraphic = async n => {
+  const { c, x, H } = await gfxBase();
+  const ico = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no;
+    i.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><style>circle:last-child{fill:#ff3b30;stroke:none}</style>${ICON[n.typ] || ICON.pilki}</svg>`); });
+  const L = 150, Wd = 800, p = n.cel ? Math.min(100, Math.round(100 * n.jest / n.cel)) : 0;
+  x.fillStyle = "#ffd1d3"; x.font = H(600, 30); x.letterSpacing = "6px";
+  x.fillText("WESPRZYJ VICTORIĘ · ZBIÓRKA", L, 120); x.letterSpacing = "0px";
+  x.drawImage(ico, L - 10, 165, 160, 160);
+  if (n.pilne) {
+    x.fillStyle = "#e3141f"; x.beginPath(); x.roundRect(L + 175, 222, 250, 52, 10); x.fill();
+    x.fillStyle = "#fff"; x.font = H("900 italic", 36); x.fillText("NAJPILNIEJSZE", L + 195, 261);
+  }
+  x.fillStyle = "#fff"; x.font = H("900 italic", 110);
+  const tl = wrapText(x, n.tytul.toUpperCase(), Wd).slice(0, 2);
+  tl.forEach((l, i) => x.fillText(l, L, 440 + i * 100));
+  x.font = "500 32px Inter, sans-serif"; x.fillStyle = "rgba(255,255,255,.8)";
+  let dl = wrapText(x, n.opis, Wd);
+  if (dl.length > 4) { dl = dl.slice(0, 4); dl[3] = dl[3].replace(/\s*\S+$/, " …"); }
+  dl.forEach((l, i) => x.fillText(l, L, 440 + tl.length * 100 + 10 + i * 44));
+  // pasek postępu
+  x.font = H("900 italic", 44); x.fillStyle = "#fff";
+  x.fillText(n.jest > 0 ? `ZEBRANO ${n.jest} Z ${n.cel} ${n.jedn}`.toUpperCase() : `POTRZEBUJEMY: ${n.cel} ${n.jedn}`.toUpperCase(), L, 845);
+  x.textAlign = "right"; x.fillStyle = "#ffd84d"; x.fillText(n.jest > 0 ? `${p}%` : "BĄDŹ PIERWSZY!", L + Wd, 845); x.textAlign = "left";
+  x.fillStyle = "rgba(255,255,255,.14)"; x.beginPath(); x.roundRect(L, 866, Wd, 36, 18); x.fill();
+  if (p > 0) {
+    const gr = x.createLinearGradient(L, 0, L + Wd, 0); gr.addColorStop(0, "#e3141f"); gr.addColorStop(1, "#ff8a3d");
+    x.fillStyle = gr; x.beginPath(); x.roundRect(L, 866, Math.max(36, Wd * p / 100), 36, 18); x.fill();
+  }
+  x.fillStyle = "#fff"; x.font = H("900 italic", 52); x.fillText("CHCESZ POMÓC?", L, 985);
+  x.fillStyle = "#ffd84d"; x.font = "600 30px Inter, sans-serif"; x.fillText("suchyrawr.github.io/mlks-victoria/#wesprzyj", L, 1035);
+  savePng(c, `victoria_zbiorka_${n.typ}.png`);
 };
 const closeModal = () => { modal.hidden = true; lastFocus?.focus(); };
 $("#newsGrid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openNews(+c.dataset.i); });
