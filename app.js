@@ -206,7 +206,7 @@ requestAnimationFrame(heroFrame);
 const act = $(".action"), ac = $(".action__canvas"), x = ac.getContext("2d"), endCard = $(".action__end");
 const P_HIT = .42, FREEZE = .025, P_OUT = P_HIT + FREEZE, P_CUT = .48, P_BACK = .8;
 // ujęcie 2: lot piłki nad stołem (klip z lokalnego modelu LTX, co druga klatka), przewijane od P_CUT do P_BACK
-const LOT_A = 6, LOT_B = 90, LOT_BOUNCE = 48; // piłka przelatuje nad siatką (kl. ~12) i spada po stronie rywala (kl. 48)
+const LOT_A = 18, LOT_B = 90, LOT_BOUNCE = 48; // ujęcie startuje z piłką już nad siatką (wcześniej model kładzie ją na taśmie) i spada po stronie rywala (kl. 48)
 const P_BOUNCE = P_CUT + (P_BACK - P_CUT) * (LOT_BOUNCE - LOT_A) / (LOT_B - LOT_A);
 const keys = (arr, p) => {
   let i = 0; while (i < arr.length - 2 && p > arr[i + 1][0]) i++;
@@ -237,7 +237,7 @@ const frames = [], lot = [];  // co druga klatka (1,5 MB) — wczytywane dopiero
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  for (let i = LOT_A; i <= LOT_B; i += 2) lot[i] = Object.assign(new Image(), { src: `img/lot/${String(i).padStart(2, "0")}.webp?v=4` });
+  for (let i = LOT_A; i <= LOT_B; i += 2) lot[i] = Object.assign(new Image(), { src: `img/lot/${String(i).padStart(2, "0")}.webp?v=5` });
   for (let i = 0; i < NF; i += 2) frames[i] = Object.assign(new Image(), { src: `img/forhend/${String(i).padStart(2, "0")}.webp?v=3` });
 }, { rootMargin: "700px 0px" }).observe(act);
 let zNow = 1;
