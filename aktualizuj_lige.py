@@ -3,7 +3,7 @@
 
 Uruchom w folderze strony:  python3 aktualizuj_lige.py
 Na GitHubie uruchamia się samo (.github/workflows/liga.yml).
-Tylko biblioteka standardowa. Robi ok. 7 zapytań z przerwą 1 s, żeby nie obciążać serwisu ligi.
+Tylko biblioteka standardowa. Robi ok. 7 zapytań + 1 na zawodnika, z przerwą 1 s, żeby nie obciążać serwisu ligi.
 Strona ligi nie pozwala na pobieranie z przeglądarki (brak CORS), dlatego dane trafiają do pliku.
 """
 import html, json, re, sys, time, urllib.request
@@ -100,6 +100,32 @@ def field(page, label):
     return clean(html.unescape(m.group(1))) if m else ""
 
 
+SURNAME = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ-]+\b")
+
+
+def player_stats(page, raw):
+    """Bilans zawodnika w bieżącym sezonie z jego strony: gry pojedyncze, debel, sety, forma (5 ostatnich singli)."""
+    st = {"s": [0, 0], "d": [0, 0], "sety": [0, 0], "forma": ""}
+    for t in tables(page):
+        for r in t["rows"]:
+            c = [x[0] for x in r]
+            i = next((k for k in range(len(c) - 1, 2, -1) if re.match(r"^\d:\d\b", c[k])), None)
+            if i is None:
+                continue
+            left, right = c[i - 3], c[i - 1]
+            if raw not in left and raw not in right:
+                continue
+            a, b = map(int, c[i][:3].split(":"))
+            mine, theirs = (a, b) if raw in left else (b, a)
+            kind = "d" if len(SURNAME.findall(left if raw in left else right)) > 1 else "s"
+            st[kind][0 if mine > theirs else 1] += 1
+            st["sety"][0] += mine
+            st["sety"][1] += theirs
+            if kind == "s":
+                st["forma"] = (st["forma"] + ("W" if mine > theirs else "P"))[-5:]
+    return st
+
+
 def main():
     club = fetch("club", CLUB_ID)
     ctabs = tables(club)
@@ -107,7 +133,7 @@ def main():
     pt = find(ctabs, "Zawodnicy zrzeszeni")
     for row in (pt["rows"][1:] if pt else []):
         if len(row) >= 4 and row[1][0]:
-            players.append({"imie": title_case(row[1][0]), "plec": row[3][0], "id": link_id(row[1][1], "player")})
+            players.append({"imie": title_case(row[1][0]), "raw": row[1][0], "plec": row[3][0], "id": link_id(row[1][1], "player")})
     teams = []
     tt = find(ctabs, "Drużyny biorące udział")
     for row in (tt["rows"][1:] if tt else []):
@@ -139,6 +165,8 @@ def main():
 
     for p in players:  # w których drużynach gra zawodnik
         p["druzyny"] = [t["nazwa"] for t in teams if p["imie"] in t["sklad"]]
+        p["staty"] = player_stats(fetch("player", p["id"]), p.pop("raw")) if p["id"] else None
+    print(f"Statystyki: {sum(1 for p in players if p['staty'] and sum(p['staty']['s'] + p['staty']['d']))} zawodników z pojedynkami", file=sys.stderr)
 
     data = {
         "aktualizacja": datetime.now(ZoneInfo("Europe/Warsaw")).strftime("%Y-%m-%d %H:%M"),

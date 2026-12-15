@@ -46,15 +46,52 @@ $("#newsGrid").innerHTML = news.map((n, i) => `
     <h3>${esc(n.tytul)}</h3><p>${esc(n.tresc)}</p><span class="card__more">Czytaj dalej →</span>
   </article>`).join("");
 
-const people = [...D.czlonkowie, ...LG.zawodnicy.map(z => ({ imie: z.imie, rola: z.plec === "K" ? "Zawodniczka" : "Zawodnik", opis: z.druzyny.map(d => `Drużyna ${roman(d)}`).join(" · ") }))];
-$("#membersGrid").innerHTML = people.map(m => {
+const pct = st => { const n = st ? st.s[0] + st.s[1] : 0; return n ? st.s[0] / n : -1; };
+const people = [...D.czlonkowie, ...LG.zawodnicy.map(z => ({ imie: z.imie, rola: z.plec === "K" ? "Zawodniczka" : "Zawodnik", opis: z.druzyny.map(d => `Drużyna ${roman(d)}`).join(" · "), st: z.staty }))];
+const statHtml = st => {
+  if (!st || !(st.s[0] + st.s[1] + st.d[0] + st.d[1])) return "";
+  const p = pct(st);
+  return `<div class="pstat">
+    <div class="pstat__row"><span>Single</span><b>${st.s[0]}–${st.s[1]}</b><span>Debel</span><b>${st.d[0]}–${st.d[1]}</b><span>Sety</span><b>${st.sety[0]}:${st.sety[1]}</b></div>
+    ${p >= 0 ? `<div class="pstat__bar" title="Skuteczność w singlu"><i style="width:${Math.round(p * 100)}%"></i><em>${Math.round(p * 100)}%</em></div>` : ""}
+    ${st.forma ? `<div class="pstat__form" aria-label="Forma: ostatnie gry pojedyncze">${[...st.forma].map(f => `<i class="f-${f}">${f}</i>`).join("")}</div>` : ""}
+  </div>`;
+};
+const renderPeople = list => $("#membersGrid").innerHTML = list.map(m => {
   const ini = m.imie.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  return `<div class="member reveal tilt"><div class="avatar">${m.zdjecie ? `<img src="${esc(m.zdjecie)}" alt="${esc(m.imie)}">` : esc(ini)}</div>
-    <span class="role">${esc(m.rola)}</span><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p></div>`;
+  return `<div class="member tilt"><div class="avatar">${m.zdjecie ? `<img src="${esc(m.zdjecie)}" alt="${esc(m.imie)}">` : esc(ini)}</div>
+    <span class="role">${esc(m.rola)}</span><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p>${statHtml(m.st)}</div>`;
 }).join("");
+renderPeople(people);
+if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
+  const sorts = { az: () => people, win: () => [...people].sort((a, b) => (b.st ? b.st.s[0] : -1) - (a.st ? a.st.s[0] : -1)), pct: () => [...people].sort((a, b) => pct(b.st) - pct(a.st)) };
+  const ms = $("#memberSort"); ms.hidden = false;
+  ms.addEventListener("click", e => { const b = e.target.closest("[data-sort]"); if (!b) return; $$(".chip", ms).forEach(c => c.classList.toggle("is-active", c === b)); renderPeople(sorts[b.dataset.sort]()); });
+  // liderzy sezonu: najwięcej wygranych singli (przy remisie lepsza skuteczność)
+  const top = people.filter(m => m.st && m.st.s[0]).sort((a, b) => b.st.s[0] - a.st.s[0] || pct(b.st) - pct(a.st)).slice(0, 3);
+  const L = $("#leaders"); L.hidden = false;
+  L.innerHTML = `<p class="leaders__title">Liderzy sezonu · wygrane single</p>` + top.map((m, i) =>
+    `<div class="leader leader--${i + 1}"><span class="leader__pos">${i + 1}</span><div><b>${esc(m.imie)}</b><small>${esc(m.opis)}</small></div><strong>${m.st.s[0]}<small>/${m.st.s[0] + m.st.s[1]}</small></strong></div>`).join("");
+}
 const stats = $$(".stat");
 if (LG.zawodnicy.length) {
   [[LG.zawodnicy.length, "zawodników w lidze"], [LG.druzyny.length, "drużyny w rozgrywkach"]].forEach(([n, l], i) => { $("b", stats[i]).dataset.count = n; $("span", stats[i]).textContent = l; });
+}
+
+/* najbliższa kolejka: wszystkie mecze z dnia najbliższego meczu + odliczanie */
+const upcoming = LG.druzyny.flatMap(t => t.mecze.filter(m => !m.wynik).map(m => ({ ...m, t: new Date(m.termin.replace(" ", "T")) })))
+  .filter(m => m.t > Date.now() - 3 * 36e5).sort((a, b) => a.t - b.t);
+if (upcoming.length) {
+  const day = upcoming[0].termin.slice(0, 10), list = upcoming.filter(m => m.termin.startsWith(day)), nm = $("#nextMatch");
+  const when = upcoming[0].t.toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
+  nm.innerHTML = `<span class="nextmatch__head"><b>Najbliższe mecze</b> · ${esc(when)} <i class="nextmatch__cd"></i></span>` +
+    list.map(m => `<span class="nextmatch__row"><time>${m.termin.slice(11)}</time>${esc(short(m.dom))} <em>vs</em> ${esc(short(m.gosc))}</span>`).join("");
+  nm.hidden = false;
+  const cd = $(".nextmatch__cd", nm), tick = () => {
+    const s = Math.max(0, (upcoming[0].t - Date.now()) / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60);
+    cd.textContent = s ? `za ${d ? d + " d " : ""}${h} h ${mi} min` : "trwa!";
+  };
+  tick(); setInterval(tick, 3e4);
 }
 
 function showTeam(i) {

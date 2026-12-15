@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-14 20:48",
+ "aktualizacja": "2026-12-15 11:50",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -407,17 +407,28 @@ window.LIGA = {
     },
     {
      "miejsce": "7",
-     "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
+     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
      "m": "7",
      "pkt": "6",
-     "w": "2",
-     "r": "2",
-     "p": "3 (1)",
-     "gry": "49:57",
-     "sety": "176:197"
+     "w": "3",
+     "r": "0",
+     "p": "4",
+     "gry": "52:55",
+     "sety": "201:209"
     },
     {
      "miejsce": "8",
+     "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
+     "m": "8",
+     "pkt": "6",
+     "w": "2",
+     "r": "2",
+     "p": "4 (1)",
+     "gry": "57:67",
+     "sety": "206:233"
+    },
+    {
+     "miejsce": "9",
      "druzyna": "UKS GOKiS Kąty Wrocławskie",
      "m": "8",
      "pkt": "6",
@@ -428,7 +439,7 @@ window.LIGA = {
      "sety": "221:254"
     },
     {
-     "miejsce": "9",
+     "miejsce": "10",
      "druzyna": "ULKS ŻOK Żmigród",
      "m": "7",
      "pkt": "6",
@@ -439,7 +450,7 @@ window.LIGA = {
      "sety": "154:199"
     },
     {
-     "miejsce": "10*",
+     "miejsce": "11",
      "druzyna": "FRAF Tyniec Mały",
      "m": "8",
      "pkt": "4",
@@ -448,17 +459,6 @@ window.LIGA = {
      "p": "6",
      "gry": "43:68",
      "sety": "185:235"
-    },
-    {
-     "miejsce": "11*",
-     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
-     "m": "6",
-     "pkt": "4",
-     "w": "2",
-     "r": "0",
-     "p": "4",
-     "gry": "42:47",
-     "sety": "165:179"
     },
     {
      "miejsce": "12",
@@ -579,13 +579,13 @@ window.LIGA = {
     {
      "miejsce": "2",
      "druzyna": "MGLKS Odra Oława 2",
-     "m": "6",
-     "pkt": "12",
-     "w": "6",
+     "m": "7",
+     "pkt": "14",
+     "w": "7",
      "r": "0",
      "p": "0",
-     "gry": "60:21",
-     "sety": "201:84"
+     "gry": "70:21",
+     "sety": ""
     },
     {
      "miejsce": "3*",
@@ -656,13 +656,13 @@ window.LIGA = {
     {
      "miejsce": "9",
      "druzyna": "LKTS Zenit Międzybórz 2",
-     "m": "6",
+     "m": "7",
      "pkt": "5",
      "w": "2",
      "r": "1",
-     "p": "3",
-     "gry": "41:48",
-     "sety": "157:163"
+     "p": "4",
+     "gry": "41:58",
+     "sety": ""
     },
     {
      "miejsce": "10",
@@ -697,7 +697,22 @@ window.LIGA = {
    "id": 2453,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     8,
+     7
+    ],
+    "d": [
+     2,
+     4
+    ],
+    "sety": [
+     39,
+     38
+    ],
+    "forma": "PPWWW"
+   }
   },
   {
    "imie": "Natalia Bartoszko",
@@ -706,7 +721,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     0
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "sety": [
+     0,
+     0
+    ],
+    "forma": ""
+   }
   },
   {
    "imie": "Antoni Buchta",
@@ -714,7 +744,22 @@ window.LIGA = {
    "id": 2486,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     4
+    ],
+    "d": [
+     1,
+     0
+    ],
+    "sety": [
+     5,
+     12
+    ],
+    "forma": "PPPP"
+   }
   },
   {
    "imie": "Daniel Buchta",
@@ -723,7 +768,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     11,
+     15
+    ],
+    "d": [
+     6,
+     2
+    ],
+    "sety": [
+     65,
+     74
+    ],
+    "forma": "PPWPP"
+   }
   },
   {
    "imie": "Jerzy Dębski",
@@ -732,7 +792,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     1,
+     2
+    ],
+    "d": [
+     0,
+     1
+    ],
+    "sety": [
+     4,
+     10
+    ],
+    "forma": "WPP"
+   }
   },
   {
    "imie": "Valiantsin Dziamidchyk",
@@ -740,7 +815,22 @@ window.LIGA = {
    "id": 1483,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice"
-   ]
+   ],
+   "staty": {
+    "s": [
+     14,
+     11
+    ],
+    "d": [
+     5,
+     2
+    ],
+    "sety": [
+     69,
+     53
+    ],
+    "forma": "PPWPW"
+   }
   },
   {
    "imie": "Paweł Gołojuch",
@@ -748,7 +838,22 @@ window.LIGA = {
    "id": 2417,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     8,
+     7
+    ],
+    "d": [
+     2,
+     3
+    ],
+    "sety": [
+     33,
+     40
+    ],
+    "forma": "WPPPP"
+   }
   },
   {
    "imie": "Tymon Gołojuch",
@@ -756,13 +861,43 @@ window.LIGA = {
    "id": 2411,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     2,
+     10
+    ],
+    "d": [
+     3,
+     2
+    ],
+    "sety": [
+     17,
+     41
+    ],
+    "forma": "PPPPW"
+   }
   },
   {
    "imie": "Marcelina Jarecka",
    "plec": "K",
    "id": 1049,
-   "druzyny": []
+   "druzyny": [],
+   "staty": {
+    "s": [
+     0,
+     0
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "sety": [
+     0,
+     0
+    ],
+    "forma": ""
+   }
   },
   {
    "imie": "Gerard Jarecki",
@@ -770,7 +905,22 @@ window.LIGA = {
    "id": 1050,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     2,
+     2
+    ],
+    "d": [
+     1,
+     0
+    ],
+    "sety": [
+     11,
+     9
+    ],
+    "forma": "PPWW"
+   }
   },
   {
    "imie": "Bartosz Kłudkowski",
@@ -779,7 +929,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     6,
+     7
+    ],
+    "d": [
+     1,
+     3
+    ],
+    "sety": [
+     31,
+     36
+    ],
+    "forma": "PPWPP"
+   }
   },
   {
    "imie": "Antoni Król-Łapiak",
@@ -787,7 +952,22 @@ window.LIGA = {
    "id": 2547,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     5,
+     11
+    ],
+    "d": [
+     2,
+     3
+    ],
+    "sety": [
+     32,
+     47
+    ],
+    "forma": "PPPWW"
+   }
   },
   {
    "imie": "Mariusz Kucharzyszyn",
@@ -796,7 +976,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     13,
+     6
+    ],
+    "d": [
+     5,
+     3
+    ],
+    "sety": [
+     62,
+     42
+    ],
+    "forma": "PPWPW"
+   }
   },
   {
    "imie": "Paweł Lewko",
@@ -805,7 +1000,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     9,
+     10
+    ],
+    "d": [
+     4,
+     3
+    ],
+    "sety": [
+     52,
+     54
+    ],
+    "forma": "PWPPP"
+   }
   },
   {
    "imie": "Adam Pieszczyński",
@@ -813,7 +1023,22 @@ window.LIGA = {
    "id": 2490,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     1
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "sety": [
+     0,
+     3
+    ],
+    "forma": "P"
+   }
   },
   {
    "imie": "Bartosz Pieszczyński",
@@ -821,7 +1046,22 @@ window.LIGA = {
    "id": 2410,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     2,
+     7
+    ],
+    "d": [
+     0,
+     3
+    ],
+    "sety": [
+     11,
+     32
+    ],
+    "forma": "PPPWW"
+   }
   },
   {
    "imie": "Dawid Pieszczyński",
@@ -829,7 +1069,22 @@ window.LIGA = {
    "id": 2458,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     3
+    ],
+    "d": [
+     0,
+     1
+    ],
+    "sety": [
+     2,
+     12
+    ],
+    "forma": "PPP"
+   }
   },
   {
    "imie": "Marcin Pruszyński",
@@ -838,7 +1093,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     4,
+     16
+    ],
+    "d": [
+     1,
+     3
+    ],
+    "sety": [
+     28,
+     60
+    ],
+    "forma": "WPPPP"
+   }
   },
   {
    "imie": "Piotr Przyborowski",
@@ -847,7 +1117,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     5,
+     11
+    ],
+    "d": [
+     5,
+     2
+    ],
+    "sety": [
+     43,
+     47
+    ],
+    "forma": "WPPPP"
+   }
   },
   {
    "imie": "Robert Suchecki",
@@ -855,7 +1140,22 @@ window.LIGA = {
    "id": 2418,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     1,
+     3
+    ],
+    "d": [
+     1,
+     0
+    ],
+    "sety": [
+     10,
+     12
+    ],
+    "forma": "WPPP"
+   }
   },
   {
    "imie": "Bogusław Szandała",
@@ -864,7 +1164,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     10,
+     1
+    ],
+    "d": [
+     3,
+     0
+    ],
+    "sety": [
+     39,
+     5
+    ],
+    "forma": "WWPWW"
+   }
   },
   {
    "imie": "Ryszard Szott",
@@ -872,7 +1187,22 @@ window.LIGA = {
    "id": 1060,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     4
+    ],
+    "d": [
+     0,
+     1
+    ],
+    "sety": [
+     1,
+     15
+    ],
+    "forma": "PPPP"
+   }
   },
   {
    "imie": "Paweł Świder",
@@ -880,7 +1210,22 @@ window.LIGA = {
    "id": 754,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice"
-   ]
+   ],
+   "staty": {
+    "s": [
+     17,
+     10
+    ],
+    "d": [
+     3,
+     5
+    ],
+    "sety": [
+     75,
+     59
+    ],
+    "forma": "WWWWW"
+   }
   },
   {
    "imie": "Wiesław Toborek",
@@ -889,7 +1234,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     3,
+     13
+    ],
+    "d": [
+     0,
+     4
+    ],
+    "sety": [
+     13,
+     55
+    ],
+    "forma": "PPPPP"
+   }
   },
   {
    "imie": "Michał Typiak",
@@ -897,7 +1257,22 @@ window.LIGA = {
    "id": 2416,
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     0,
+     3
+    ],
+    "d": [
+     1,
+     1
+    ],
+    "sety": [
+     3,
+     14
+    ],
+    "forma": "PPP"
+   }
   },
   {
    "imie": "Stanislaw Yaremenko",
@@ -906,7 +1281,22 @@ window.LIGA = {
    "druzyny": [
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2"
-   ]
+   ],
+   "staty": {
+    "s": [
+     7,
+     2
+    ],
+    "d": [
+     3,
+     0
+    ],
+    "sety": [
+     33,
+     14
+    ],
+    "forma": "WWWWW"
+   }
   },
   {
    "imie": "Marcin Żygadło",
@@ -916,7 +1306,22 @@ window.LIGA = {
     "MLKS Victoria Jelcz-Laskowice",
     "MLKS Victoria Jelcz-Laskowice 2",
     "MLKS Victoria Jelcz-Laskowice 3"
-   ]
+   ],
+   "staty": {
+    "s": [
+     4,
+     0
+    ],
+    "d": [
+     1,
+     0
+    ],
+    "sety": [
+     15,
+     4
+    ],
+    "forma": "WWWW"
+   }
   }
  ]
 };
