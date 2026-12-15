@@ -266,16 +266,13 @@ if (!reduced && matchMedia("(hover:hover)").matches) {
   });
   const cb = $(".cursor-ball");
   let cx = 0, cy = 0, tx = 0, ty = 0;
-  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cb.classList.add("is-on"); cb.classList.toggle("is-big", !!e.target.closest?.("a,button,.card")); });
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cb.classList.toggle("is-on", !$(".hero.is-paddle")); cb.classList.toggle("is-big", !!e.target.closest?.("a,button,.card")); });
   document.addEventListener("pointerleave", () => cb.classList.remove("is-on"));
   (function loop() { cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2); cb.style.translate = `${cx - cb.offsetWidth / 2}px ${cy - cb.offsetHeight / 2}px`; requestAnimationFrame(loop); })();
 }
 
-/* ---------- HERO: latające piłeczki ---------- */
-const hero = $(".hero__canvas"), hctx = hero.getContext("2d");
-let mx = 0, my = 0;
-addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-const balls = Array.from({ length: 16 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .9, vx: (Math.random() - .5) * .0006, vy: (Math.random() - .5) * .0006, a: Math.random() * 6 }));
+/* ---------- HERO: piłeczki do odbijania paletką (kursor = paletka) ---------- */
+const hero = $(".hero__canvas"), hctx = hero.getContext("2d"), heroEl = $(".hero"), hint = $(".hero__hint");
 function drawBall(ctx, x, y, r, rot = 0, alpha = 1) {
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
   const g = ctx.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
@@ -285,21 +282,90 @@ function drawBall(ctx, x, y, r, rot = 0, alpha = 1) {
   ctx.beginPath(); ctx.arc(0, 0, r * .62, -.9, .9); ctx.stroke(); // „logo” na piłce pokazuje rotację
   ctx.restore();
 }
+const PAD_R = 34, G = 1400, E_WALL = .82, E_PAD = 1.05;
+const balls = Array.from({ length: matchMedia("(max-width:700px)").matches ? 4 : 6 }, (_, i) => ({
+  x: 0, y: 0, vx: (Math.random() - .5) * 500, vy: -300 - Math.random() * 500, r: 11 + Math.random() * 7, a: Math.random() * 6, spin: (Math.random() - .5) * 8, seed: i
+}));
+const pad = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false, ang: 0 };
+const rings = []; let hits = 0, placed = false;
+heroEl.addEventListener("pointermove", e => {
+  const r = heroEl.getBoundingClientRect(); pad.x = e.clientX - r.left; pad.y = e.clientY - r.top;
+  // nad przyciskami i linkami zwykły kursor, w pozostałej części hero paletka
+  pad.on = !e.target.closest("a,button");
+  heroEl.classList.toggle("is-paddle", pad.on && e.pointerType === "mouse");
+});
+heroEl.addEventListener("pointerleave", () => { pad.on = false; heroEl.classList.remove("is-paddle"); });
+heroEl.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { const r = heroEl.getBoundingClientRect(); pad.x = pad.px = e.clientX - r.left; pad.y = pad.py = e.clientY - r.top; pad.on = !e.target.closest("a,button"); } });
+heroEl.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") pad.on = false; });
+function drawPaddle(c, x, y, ang) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.fillStyle = "#8a5a2b"; c.beginPath(); c.roundRect(-6, PAD_R * .75, 12, PAD_R * 1.1, 5); c.fill(); // rączka
+  c.fillStyle = "#5c3a1a"; c.fillRect(-6, PAD_R * .75, 12, 4);
+  c.fillStyle = "#1a1a1a"; c.beginPath(); c.ellipse(0, 0, PAD_R + 2, PAD_R * 1.08 + 2, 0, 0, 7); c.fill(); // krawędź
+  const g = c.createRadialGradient(-PAD_R * .3, -PAD_R * .35, 4, 0, 0, PAD_R * 1.1);
+  g.addColorStop(0, "#ff4a3d"); g.addColorStop(1, "#b80d16");
+  c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, PAD_R, PAD_R * 1.08, 0, 0, 7); c.fill(); // okładzina
+  c.restore();
+}
+let last = 0;
 function heroFrame(t) {
   const w = hero.clientWidth, h = hero.clientHeight, dpr = Math.min(devicePixelRatio, 2);
   if (hero.width !== w * dpr) { hero.width = w * dpr; hero.height = h * dpr; }
+  const dt = Math.min(.033, (t - last) / 1000 || .016); last = t;
+  if (!placed) { balls.forEach((b, i) => { b.x = w * (.35 + .6 * (i + .5) / balls.length); b.y = h * (.2 + .3 * Math.random()); }); placed = true; }
+  // prędkość paletki z ruchu kursora (wygładzona)
+  if (pad.px > -999) { pad.vx = lerp(pad.vx, (pad.x - pad.px) / dt, .5); pad.vy = lerp(pad.vy, (pad.y - pad.py) / dt, .5); }
+  pad.px = pad.x; pad.py = pad.y;
+  pad.ang = lerp(pad.ang, Math.max(-.6, Math.min(.6, pad.vx / 2500)) - .35, .2);
   hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, w, h);
   for (const b of balls) {
-    b.x = (b.x + b.vx + 1) % 1; b.y = (b.y + b.vy + 1) % 1; b.a += .01 / b.z;
-    const r = 6 + b.z * 16;
-    hctx.filter = b.z < .6 ? "blur(2px)" : "none";
-    drawBall(hctx, b.x * w + mx * 60 * b.z, b.y * h + my * 60 * b.z + Math.sin(b.a) * 10, r, b.a * 3, .25 + b.z * .5);
+    b.vy += G * dt; b.vx *= .999; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.spin * dt; b.spin *= .995;
+    if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * E_WALL; }
+    if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * E_WALL; }
+    if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * E_WALL; }
+    if (b.y > h - b.r) { // podłoga: piłka zawsze podskakuje, żeby scena żyła także bez gracza
+      b.y = h - b.r; b.vy = -Math.max(Math.abs(b.vy) * E_WALL, 650 + Math.random() * 450); b.vx += (Math.random() - .5) * 200;
+    }
+    if (pad.on) {
+      const dx = b.x - pad.x, dy = b.y - pad.y, d = Math.hypot(dx, dy), min = PAD_R + b.r;
+      if (d < min && d > 0) {
+        const nx = dx / d, ny = dy / d, rvx = b.vx - pad.vx, rvy = b.vy - pad.vy, vn = rvx * nx + rvy * ny;
+        b.x = pad.x + nx * min; b.y = pad.y + ny * min;
+        if (vn < 0) {
+          b.vx -= (1 + E_PAD) * vn * nx; b.vy -= (1 + E_PAD) * vn * ny;
+          b.vy -= 120; // lekkie podbicie w górę, łatwiej żonglować
+          const sp = Math.hypot(b.vx, b.vy); if (sp > 2600) { b.vx *= 2600 / sp; b.vy *= 2600 / sp; }
+          b.spin += (rvx * ny - rvy * nx) / 60; // styczna składowa = rotacja
+          rings.push({ x: pad.x + nx * PAD_R, y: pad.y + ny * PAD_R, t: 0, s: Math.min(1.6, Math.abs(vn) / 900) });
+          if (++hits === 1 && hint) hint.classList.add("is-done");
+          if (hint) hint.dataset.hits = hits;
+        }
+      }
+    }
+    // cień na podłodze hero
+    const k = 1 - Math.min(1, (h - b.y) / h);
+    hctx.fillStyle = `rgba(0,0,0,${.12 + .25 * k})`; hctx.beginPath(); hctx.ellipse(b.x, h - 4, b.r * (.6 + .6 * k), 3 + 2 * k, 0, 0, 7); hctx.fill();
+    // smuga przy dużej prędkości
+    const sp = Math.hypot(b.vx, b.vy);
+    if (sp > 900) {
+      const g = hctx.createLinearGradient(b.x, b.y, b.x - b.vx * .04, b.y - b.vy * .04);
+      g.addColorStop(0, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      hctx.strokeStyle = g; hctx.lineWidth = b.r * 1.4; hctx.lineCap = "round";
+      hctx.beginPath(); hctx.moveTo(b.x, b.y); hctx.lineTo(b.x - b.vx * .04, b.y - b.vy * .04); hctx.stroke();
+    }
+    drawBall(hctx, b.x, b.y, b.r, b.a, .95);
   }
-  hctx.filter = "none";
+  for (let i = rings.length - 1; i >= 0; i--) { // błysk w miejscu uderzenia
+    const r = rings[i]; r.t += dt * 3;
+    if (r.t > 1) { rings.splice(i, 1); continue; }
+    hctx.strokeStyle = `rgba(255,255,255,${(1 - r.t) * .8})`; hctx.lineWidth = 2;
+    hctx.beginPath(); hctx.arc(r.x, r.y, 6 + r.t * 30 * (r.s + .5), 0, 7); hctx.stroke();
+  }
+  if (pad.on) drawPaddle(hctx, pad.x, pad.y, pad.ang);
   if (!reduced && heroVisible) requestAnimationFrame(heroFrame);
 }
 let heroVisible = true;
-new IntersectionObserver(([e]) => { const was = heroVisible; heroVisible = e.isIntersecting; if (heroVisible && !was) requestAnimationFrame(heroFrame); }).observe($(".hero"));
+new IntersectionObserver(([e]) => { const was = heroVisible; heroVisible = e.isIntersecting; if (heroVisible && !was) { last = performance.now(); requestAnimationFrame(heroFrame); } }).observe(heroEl);
 requestAnimationFrame(heroFrame);
 
 /* ---------- SCENA AKCJI: zawodnik z banera, sterowany przewijaniem ---------- */
