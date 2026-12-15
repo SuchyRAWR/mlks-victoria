@@ -85,7 +85,7 @@ if (upcoming.length) {
   const day = upcoming[0].termin.slice(0, 10), list = upcoming.filter(m => m.termin.startsWith(day)), nm = $("#nextMatch");
   const when = upcoming[0].t.toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" });
   nm.innerHTML = `<span class="nextmatch__head"><b>Najbliższe mecze</b> · ${esc(when)} <i class="nextmatch__cd"></i></span>` +
-    list.map(m => `<span class="nextmatch__row"><time>${m.termin.slice(11)}</time>${esc(short(m.dom))} <em>vs</em> ${esc(short(m.gosc))}</span>`).join("");
+    list.map(m => `<span class="nextmatch__row"><time>${esc(m.termin.slice(11))}</time>${esc(short(m.dom))} <em>vs</em> ${esc(short(m.gosc))}</span>`).join("");
   nm.hidden = false;
   const cd = $(".nextmatch__cd", nm), tick = () => {
     const s = Math.max(0, (upcoming[0].t - Date.now()) / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60);
