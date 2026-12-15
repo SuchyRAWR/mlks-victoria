@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -220,6 +220,7 @@
 <section class="section members" id="czlonkowie">
   <div class="wrap">
     <div class="head reveal"><div><p class="kicker">Drużyna</p><h2 class="h2 h2--light">Członkowie</h2></div></div>
+    <div class="potm reveal" id="potm" hidden></div>
     <div class="leaders reveal" id="leaders" hidden></div>
     <div class="chips members__sort" id="memberSort" hidden>
       <button class="chip is-active" data-sort="az">A–Z</button><button class="chip" data-sort="win">Najwięcej wygranych</button><button class="chip" data-sort="pct">Skuteczność</button>
@@ -257,6 +258,12 @@
         </table>
       </div>
       <div class="fixtures reveal"><h3>Terminarz i wyniki</h3><ol class="matches" id="matches"></ol></div>
+    </div>
+    <div class="calsub reveal">
+      <span>📅 Mecze Victorii w Twoim kalendarzu — aktualizują się same:</span>
+      <a class="chip" id="calApple" href="#">iPhone / Mac</a>
+      <a class="chip" id="calGoogle" href="#" target="_blank" rel="noopener">Google</a>
+      <a class="chip" href="kalendarz.ics" download>Pobierz plik .ics</a>
     </div>
     <p class="source" id="ligaSource"></p>
   </div>
@@ -313,7 +320,7 @@
 
 
 <script src="dane.js?v=7"></script>
-<script src="liga.js?v=6"></script>
-<script src="app.js?v=27"></script>
+<script src="liga.js?v=7"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

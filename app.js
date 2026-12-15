@@ -99,6 +99,23 @@ if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
   L.innerHTML = `<p class="leaders__title">Liderzy sezonu · wygrane single</p>` + top.map((m, i) =>
     `<div class="leader leader--${i + 1}"><span class="leader__pos">${i + 1}</span><div><b>${esc(m.imie)}</b><small>${esc(m.opis)}</small></div><strong>${m.st.s[0]}<small>/${m.st.s[0] + m.st.s[1]}</small></strong></div>`).join("");
 }
+/* zawodnik miesiąca: ostatni miesiąc z rozegranymi pojedynkami; 2 pkt za wygrany singiel, 1 za debel */
+{
+  const MONTHS = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+  const month = LG.zawodnicy.flatMap(z => Object.keys(z.staty?.mies || {})).sort().at(-1);
+  const cand = month ? people.filter(m => m.st?.mies?.[month]).map(m => {
+    const [sw, sl, dw, dl] = m.st.mies[month];
+    return { m, sw, sl, dw, dl, pts: 2 * sw + dw, pc: (sw + dw) / (sw + sl + dw + dl) };
+  }).filter(c => c.sw + c.dw >= 2).sort((a, b) => b.pts - a.pts || b.pc - a.pc) : [];
+  if (cand.length) {
+    const { m, sw, sl, dw, dl, pc } = cand[0], [y, mo] = month.split("-");
+    const ini = m.imie.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    const P = $("#potm"); P.hidden = false;
+    P.innerHTML = `<div class="potm__badge">🏆</div><div class="avatar">${esc(ini)}</div>
+      <div class="potm__txt"><p class="potm__k">Zawodnik miesiąca · ${MONTHS[+mo - 1]} ${y}</p><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p></div>
+      <dl class="potm__nums"><div><dt>Single</dt><dd>${sw}–${sl}</dd></div><div><dt>Debel</dt><dd>${dw}–${dl}</dd></div><div><dt>Skuteczność</dt><dd>${Math.round(pc * 100)}%</dd></div></dl>`;
+  }
+}
 const stats = $$(".stat");
 if (LG.zawodnicy.length) {
   [[LG.zawodnicy.length, "zawodników w lidze"], [LG.druzyny.length, "drużyny w rozgrywkach"]].forEach(([n, l], i) => { $("b", stats[i]).dataset.count = n; $("span", stats[i]).textContent = l; });
@@ -139,6 +156,9 @@ if (LG.druzyny.length) {
   $("#teamTabs").innerHTML = LG.druzyny.map((t, i) => `<button class="chip" role="tab" data-team="${i}">${esc(short(t.nazwa))}</button>`).join("");
   $("#teamTabs").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) showTeam(+b.dataset.team); });
   showTeam(0);
+  const ics = new URL("kalendarz.ics", location.href);
+  $("#calApple").href = "webcal://" + ics.host + ics.pathname;
+  $("#calGoogle").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent("webcal://" + ics.host + ics.pathname);
   $("#ligaSource").innerHTML = `Dane: <a href="${esc(LG.zrodlo)}" target="_blank" rel="noopener">serwis ligowy DOZTS</a> · aktualizacja ${esc(LG.aktualizacja)}`;
 }
 

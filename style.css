@@ -358,3 +358,19 @@ td.pkt{font-family:var(--head);font-weight:900;font-size:1.3rem;color:var(--red)
 @media (hover:none){.hero__hint::after{content:" — dotknij i przesuń"}}
 @media (prefers-reduced-motion:reduce){.hero__hint{display:none}}
 .hero__canvas{z-index:3;pointer-events:none} /* piłki i paletka nad logo i tekstem; kliknięcia przechodzą niżej */
+
+/* zawodnik miesiąca */
+.potm{position:relative;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1.6rem 2rem;margin-bottom:2rem;border-radius:var(--r);background:linear-gradient(120deg,rgba(255,196,0,.28),rgba(227,20,31,.18) 60%,rgba(255,255,255,.04));border:1px solid rgba(255,196,0,.45);box-shadow:0 20px 60px -30px rgba(255,196,0,.6)}
+.potm .avatar{width:84px;height:84px;font-size:2rem;flex:none}
+.potm__badge{position:absolute;top:-18px;left:-10px;font-size:2.4rem;rotate:-12deg;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.potm__txt{flex:1;min-width:200px}
+.potm__k{font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;color:#ffd54a;font-weight:600;margin:0}
+.potm h3{font:900 italic clamp(1.8rem,4vw,2.6rem)/1.05 var(--head);text-transform:uppercase;margin:.2rem 0}
+.potm__txt p:last-child{opacity:.7;margin:0}
+.potm__nums{display:flex;gap:1.6rem;margin:0}
+.potm__nums dt{font-size:.75rem;opacity:.6;text-transform:uppercase;letter-spacing:.1em}
+.potm__nums dd{margin:0;font:900 italic 2rem var(--head)}
+/* subskrypcja kalendarza */
+.calsub{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:2rem}
+.calsub span{font-weight:600;margin-right:.4rem}
+.calsub .chip{text-decoration:none}

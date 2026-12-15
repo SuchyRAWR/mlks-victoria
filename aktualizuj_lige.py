@@ -6,7 +6,7 @@ Na GitHubie uruchamia się samo (.github/workflows/liga.yml).
 Tylko biblioteka standardowa. Robi ok. 7 zapytań + 1 na zawodnika, z przerwą 1 s, żeby nie obciążać serwisu ligi.
 Strona ligi nie pozwala na pobieranie z przeglądarki (brak CORS), dlatego dane trafiają do pliku.
 """
-import html, json, re, sys, time, urllib.request
+import hashlib, html, json, re, sys, time, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
@@ -15,6 +15,8 @@ from pathlib import Path
 BASE = "https://liga.dozts.pl/index.php"
 CLUB_ID = 44
 OUT = Path(__file__).with_name("liga.js")
+ICS = Path(__file__).with_name("kalendarz.ics")
+ADRES = "pl. Partyzantów 1, 55-220 Jelcz-Laskowice"
 
 
 def fetch(action, id_):
@@ -105,10 +107,15 @@ SURNAME = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ-]+\b")
 
 def player_stats(page, raw):
     """Bilans zawodnika w bieżącym sezonie z jego strony: gry pojedyncze, debel, sety, forma (5 ostatnich singli)."""
-    st = {"s": [0, 0], "d": [0, 0], "sety": [0, 0], "forma": ""}
+    st = {"s": [0, 0], "d": [0, 0], "sety": [0, 0], "forma": "", "mies": {}}
+    month = None
     for t in tables(page):
         for r in t["rows"]:
             c = [x[0] for x in r]
+            if len(c) == 1:  # nagłówek meczu: „7WR | Runda … | 2026-10-24 10:00 ⇨ 2026-10-31 10:00 …” — ostatnia data to termin rozegrania
+                d = re.findall(r"\d{4}-\d{2}-\d{2}", c[0])
+                month = d[-1][:7] if d else month
+                continue
             i = next((k for k in range(len(c) - 1, 2, -1) if re.match(r"^\d:\d\b", c[k])), None)
             if i is None:
                 continue
@@ -119,11 +126,54 @@ def player_stats(page, raw):
             mine, theirs = (a, b) if raw in left else (b, a)
             kind = "d" if len(SURNAME.findall(left if raw in left else right)) > 1 else "s"
             st[kind][0 if mine > theirs else 1] += 1
+            if month:  # [single W, single P, debel W, debel P] w miesiącu
+                m = st["mies"].setdefault(month, [0, 0, 0, 0])
+                m[(0 if kind == "s" else 2) + (0 if mine > theirs else 1)] += 1
             st["sety"][0] += mine
             st["sety"][1] += theirs
             if kind == "s":
                 st["forma"] = (st["forma"] + ("W" if mine > theirs else "P"))[-5:]
     return st
+
+
+def ics_text(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def calendar(teams):
+    """Wszystkie mecze drużyn Victorii jako kalendarz do subskrypcji (iPhone, Google, Outlook)."""
+    ev = []
+    for t in teams:
+        for m in t["mecze"]:
+            d = re.findall(r"(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})", m["termin"])
+            if not d:
+                continue
+            y, mo, da, hh, mi = d[-1]
+            home = "Victoria" in m["dom"]
+            title = f"🏓 {m['dom']} – {m['gosc']}" + (f" ({m['wynik']})" if m["wynik"] else "")
+            uid = hashlib.sha1(f"{t['id']}|{m['kolejka']}|{m['dom']}|{m['gosc']}".encode()).hexdigest()[:16]
+            ev += ["BEGIN:VEVENT", f"UID:{uid}@mlks-victoria", f"DTSTAMP:{y}{mo}{da}T000000Z",
+                   f"DTSTART;TZID=Europe/Warsaw:{y}{mo}{da}T{hh}{mi}00", "DURATION:PT3H",
+                   f"SUMMARY:{ics_text(title)}",
+                   f"LOCATION:{ics_text(ADRES if home else 'Mecz wyjazdowy: ' + m['dom'])}",
+                   f"DESCRIPTION:{ics_text(t['liga'] + ', kolejka ' + m['kolejka'] + '. Dane: liga.dozts.pl')}",
+                   "END:VEVENT"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MLKS Victoria//Terminarz//PL", "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:MLKS Victoria — mecze", "X-WR-TIMEZONE:Europe/Warsaw", "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
+             "BEGIN:VTIMEZONE", "TZID:Europe/Warsaw",
+             "BEGIN:STANDARD", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "END:STANDARD",
+             "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "END:DAYLIGHT",
+             "END:VTIMEZONE", *ev, "END:VCALENDAR"]
+    return "".join(fold(l) + "\r\n" for l in lines)
+
+
+def fold(line):  # RFC 5545: linie najwyżej 75 bajtów, kontynuacja od spacji
+    out, cur = [], ""
+    for ch in line:
+        if len((cur + ch).encode()) > (75 if not out else 74):
+            out.append(cur); cur = ""
+        cur += ch
+    return "\r\n ".join(out + [cur])
 
 
 def main():
@@ -176,6 +226,11 @@ def main():
         "zawodnicy": players,
     }
     assert teams and players, "Nie znaleziono drużyn lub zawodników — zmienił się układ strony ligi?"
+    cal = calendar(teams)
+    assert cal.count("BEGIN:VEVENT") > 0
+    if not ICS.exists() or ICS.read_text(encoding="utf-8") != cal:
+        ICS.write_bytes(cal.encode("utf-8"))
+        print(f"Zapisano {ICS} ({cal.count('BEGIN:VEVENT')} meczów)", file=sys.stderr)
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
     m = re.search(r"window\.LIGA = (.*);\s*$", old, re.S)
     if m and {**json.loads(m.group(1)), "aktualizacja": None} == {**data, "aktualizacja": None}:

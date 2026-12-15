@@ -1,0 +1,326 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MLKS Victoria//Terminarz//PL
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MLKS Victoria — mecze
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:f2f6cd4c50e7aa04@mlks-victoria
+DTSTAMP:20260926T000000Z
+DTSTART;TZID=Europe/Warsaw:20260926T123000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – UKS Orzeł Prusice (10:6)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/1. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:3dd90ab0e95eb6fa@mlks-victoria
+DTSTAMP:20261003T000000Z
+DTSTART;TZID=Europe/Warsaw:20261003T160000
+DURATION:PT3H
+SUMMARY:🏓 ULKS Ciechów – MLKS Victoria Jelcz-Laskowice (10:8)
+LOCATION:Mecz wyjazdowy: ULKS Ciechów
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/2. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:6a6248d6c915bbb1@mlks-victoria
+DTSTAMP:20261016T000000Z
+DTSTART;TZID=Europe/Warsaw:20261016T190000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – LKS Olimpia Żerniki Wrocła
+ wskie (9:9)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/3. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:7dc07403ecefdd70@mlks-victoria
+DTSTAMP:20261022T000000Z
+DTSTART;TZID=Europe/Warsaw:20261022T180000
+DURATION:PT3H
+SUMMARY:🏓 LZS Płomień Makowice – MLKS Victoria Jelcz-Laskowice (10:5
+ )
+LOCATION:Mecz wyjazdowy: LZS Płomień Makowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/4. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:ca940bdf20d82e0d@mlks-victoria
+DTSTAMP:20261107T000000Z
+DTSTART;TZID=Europe/Warsaw:20261107T110000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – LZS Orion Branda Wrocław (5
+ :10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/5. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:8598ea097c2d57dd@mlks-victoria
+DTSTAMP:20261126T000000Z
+DTSTART;TZID=Europe/Warsaw:20261126T183000
+DURATION:PT3H
+SUMMARY:🏓 UKS Ludwikowice – MLKS Victoria Jelcz-Laskowice (6:10)
+LOCATION:Mecz wyjazdowy: UKS Ludwikowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/6. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:2941ff8f33ad70da@mlks-victoria
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=Europe/Warsaw:20261128T150000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – LKS Odra Entire M Głoska 2 
+ (6:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/7. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:daebeef4a7e72a32@mlks-victoria
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Europe/Warsaw:20261212T160000
+DURATION:PT3H
+SUMMARY:🏓 LZS Tęcza Pisarzowice – MLKS Victoria Jelcz-Laskowice (4:10
+ )
+LOCATION:Mecz wyjazdowy: LZS Tęcza Pisarzowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/8. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:25ef28440b598ecf@mlks-victoria
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Warsaw:20261219T110000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – LZS Trzebnica
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/9. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:17bd002328b411a4@mlks-victoria
+DTSTAMP:20270109T000000Z
+DTSTART;TZID=Europe/Warsaw:20270109T160000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice – TKS Granit Strzelin
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/10. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:d0f19a83a6d0e4cd@mlks-victoria
+DTSTAMP:20270116T000000Z
+DTSTART;TZID=Europe/Warsaw:20270116T100000
+DURATION:PT3H
+SUMMARY:🏓 KU AZS UE Wrocław 3 – MLKS Victoria Jelcz-Laskowice
+LOCATION:Mecz wyjazdowy: KU AZS UE Wrocław 3
+DESCRIPTION:III liga mężczyzn wschód\, kolejka 1/11. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:f83512d1bd31a59e@mlks-victoria
+DTSTAMP:20260926T000000Z
+DTSTART;TZID=Europe/Warsaw:20260926T150000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – LKTS Zenit Międzybórz (1
+ 0:4)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/1. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:b99499b1c9fe8134@mlks-victoria
+DTSTAMP:20261002T000000Z
+DTSTART;TZID=Europe/Warsaw:20261002T183000
+DURATION:PT3H
+SUMMARY:🏓 KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny – MLKS Victoria Je
+ lcz-Laskowice 2 (10:4)
+LOCATION:Mecz wyjazdowy: KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny
+DESCRIPTION:IV liga Wrocław\, kolejka 1/2. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:2ba4f25b568a5e82@mlks-victoria
+DTSTAMP:20261017T000000Z
+DTSTART;TZID=Europe/Warsaw:20261017T110000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – FRAF Tyniec Mały (10:3)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/3. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:94f9691fe066066a@mlks-victoria
+DTSTAMP:20261024T000000Z
+DTSTART;TZID=Europe/Warsaw:20261024T130000
+DURATION:PT3H
+SUMMARY:🏓 LKS Olimpia Żerniki Wrocławskie 2 – MLKS Victoria Jelcz-La
+ skowice 2 (0:10)
+LOCATION:Mecz wyjazdowy: LKS Olimpia Żerniki Wrocławskie 2
+DESCRIPTION:IV liga Wrocław\, kolejka 1/4. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:a94f38011b451c10@mlks-victoria
+DTSTAMP:20261107T000000Z
+DTSTART;TZID=Europe/Warsaw:20261107T140000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – UKS GOKiS Kąty Wrocławsk
+ ie (7:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/5. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:44f19e3d8843152f@mlks-victoria
+DTSTAMP:20261121T000000Z
+DTSTART;TZID=Europe/Warsaw:20261121T100000
+DURATION:PT3H
+SUMMARY:🏓 KS Ajde Oleśnica – MLKS Victoria Jelcz-Laskowice 2 (6:10)
+LOCATION:Mecz wyjazdowy: KS Ajde Oleśnica
+DESCRIPTION:IV liga Wrocław\, kolejka 1/6. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:2ee6a9b9642efae3@mlks-victoria
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=Europe/Warsaw:20261128T170000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – WKN Świt Wrocław (3:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/7. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:6024ab1a0d8e96a9@mlks-victoria
+DTSTAMP:20261205T000000Z
+DTSTART;TZID=Europe/Warsaw:20261205T100000
+DURATION:PT3H
+SUMMARY:🏓 TKS Granit Strzelin 2 – MLKS Victoria Jelcz-Laskowice 2 (10:
+ 1)
+LOCATION:Mecz wyjazdowy: TKS Granit Strzelin 2
+DESCRIPTION:IV liga Wrocław\, kolejka 1/8. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:ccecd1edc590078b@mlks-victoria
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Warsaw:20261219T140000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – ULKS ŻOK Żmigród
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/9. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:b3d7479788e75b28@mlks-victoria
+DTSTAMP:20270109T000000Z
+DTSTART;TZID=Europe/Warsaw:20270109T140000
+DURATION:PT3H
+SUMMARY:🏓 LKS Orzeł Lizawice 2 – MLKS Victoria Jelcz-Laskowice 2
+LOCATION:Mecz wyjazdowy: LKS Orzeł Lizawice 2
+DESCRIPTION:IV liga Wrocław\, kolejka 1/10. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:d8966a0a6e3cdd27@mlks-victoria
+DTSTAMP:20270116T000000Z
+DTSTART;TZID=Europe/Warsaw:20270116T140000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 2 – KU AZS UE Wrocław 4
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:IV liga Wrocław\, kolejka 1/11. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:a642af43926391ee@mlks-victoria
+DTSTAMP:20260925T000000Z
+DTSTART;TZID=Europe/Warsaw:20260925T180000
+DURATION:PT3H
+SUMMARY:🏓 LKTS Zenit Międzybórz 2 – MLKS Victoria Jelcz-Laskowice 3 
+ (10:3)
+LOCATION:Mecz wyjazdowy: LKTS Zenit Międzybórz 2
+DESCRIPTION:VII liga Wrocław\, kolejka 1/1. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:6e017b3985713b9a@mlks-victoria
+DTSTAMP:20261003T000000Z
+DTSTART;TZID=Europe/Warsaw:20261003T100000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 3 – FRAF Tyniec Mały 2 (8:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:VII liga Wrocław\, kolejka 1/2. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:102b480016c8a313@mlks-victoria
+DTSTAMP:20261017T000000Z
+DTSTART;TZID=Europe/Warsaw:20261017T100000
+DURATION:PT3H
+SUMMARY:🏓 MKS Rokita Brzeg Dolny 2 – MLKS Victoria Jelcz-Laskowice 3 (
+ 10:1)
+LOCATION:Mecz wyjazdowy: MKS Rokita Brzeg Dolny 2
+DESCRIPTION:VII liga Wrocław\, kolejka 1/3. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:147f2e66e88b33cd@mlks-victoria
+DTSTAMP:20261031T000000Z
+DTSTART;TZID=Europe/Warsaw:20261031T100000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 3 – UKS GOKiS Kąty Wrocławsk
+ ie 4 (8:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:VII liga Wrocław\, kolejka 1/4. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:43480c7a11452066@mlks-victoria
+DTSTAMP:20261106T000000Z
+DTSTART;TZID=Europe/Warsaw:20261106T170000
+DURATION:PT3H
+SUMMARY:🏓 MGLKS Odra Oława 3 – MLKS Victoria Jelcz-Laskowice 3 (10:1)
+LOCATION:Mecz wyjazdowy: MGLKS Odra Oława 3
+DESCRIPTION:VII liga Wrocław\, kolejka 1/5. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:bdf65c2144bcd6b7@mlks-victoria
+DTSTAMP:20261121T000000Z
+DTSTART;TZID=Europe/Warsaw:20261121T100000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 3 – MGLKS Odra Oława 2 (8:10)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:VII liga Wrocław\, kolejka 1/6. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:a535a73b7864393d@mlks-victoria
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=Europe/Warsaw:20261128T100000
+DURATION:PT3H
+SUMMARY:🏓 El Gordito Świt Wrocław 5 – MLKS Victoria Jelcz-Laskowice 
+ 3 (10:0)
+LOCATION:Mecz wyjazdowy: El Gordito Świt Wrocław 5
+DESCRIPTION:VII liga Wrocław\, kolejka 1/7. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:328baf54d062e7e2@mlks-victoria
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Europe/Warsaw:20261212T100000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 3 – TKS Granit Strzelin 4 (10:
+ 1)
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:VII liga Wrocław\, kolejka 1/8. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:e1cca82714cd3ebd@mlks-victoria
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Warsaw:20261219T100000
+DURATION:PT3H
+SUMMARY:🏓 WZSN Start Wrocław – MLKS Victoria Jelcz-Laskowice 3
+LOCATION:Mecz wyjazdowy: WZSN Start Wrocław
+DESCRIPTION:VII liga Wrocław\, kolejka 1/9. Dane: liga.dozts.pl
+END:VEVENT
+BEGIN:VEVENT
+UID:3712d69ac9578389@mlks-victoria
+DTSTAMP:20270116T000000Z
+DTSTART;TZID=Europe/Warsaw:20270116T100000
+DURATION:PT3H
+SUMMARY:🏓 MLKS Victoria Jelcz-Laskowice 3 – MKS Wolavia Wołów 3
+LOCATION:pl. Partyzantów 1\, 55-220 Jelcz-Laskowice
+DESCRIPTION:VII liga Wrocław\, kolejka 1/11. Dane: liga.dozts.pl
+END:VEVENT
+END:VCALENDAR
