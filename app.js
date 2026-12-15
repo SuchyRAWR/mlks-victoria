@@ -62,11 +62,11 @@ const renderNews = (extra = []) => {
   news = [...extra, ...D.aktualnosci, ...autoNews].sort((a, b) => b.data.localeCompare(a.data));
   const f = $(".news .chip.is-on")?.dataset.f || "*";
   $("#newsGrid").innerHTML = news.map((n, i) => `
-  <article class="card reveal${extra.length ? " is-in" : ""}${f !== "*" && n.kategoria !== f ? " is-hidden" : ""}" data-cat="${esc(n.kategoria)}" data-i="${i}" tabindex="0" role="button" aria-label="Czytaj: ${esc(n.tytul)}">
+  <div class="card reveal${extra.length ? " is-in" : ""}${f !== "*" && n.kategoria !== f ? " is-hidden" : ""}" data-cat="${esc(n.kategoria)}" data-i="${i}" tabindex="0" role="button" aria-label="Czytaj: ${esc(n.tytul)}">
     <span class="card__tag card__tag--${esc(n.kategoria)}">${esc(n.kategoria)}</span>
     <time datetime="${esc(n.data)}">${fmtDate(n.data)}</time>
     <h3>${esc(n.tytul)}</h3><p>${esc(n.tresc)}</p><span class="card__more">Czytaj dalej →</span>
-  </article>`).join("");
+  </div>`).join("");
 };
 renderNews();
 /* CSV opublikowanego arkusza Google: "data,kategoria,tytul,tresc"; pola w cudzysłowach mogą mieć przecinki i nowe linie */
@@ -104,7 +104,7 @@ const statHtml = st => {
 };
 const renderPeople = list => $("#membersGrid").innerHTML = list.map(m => {
   const ini = m.imie.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  const click = m.st && (m.st.s[0] + m.st.s[1] + m.st.d[0] + m.st.d[1]) ? ` data-name="${esc(m.imie)}" role="button" tabindex="0" aria-label="Profil: ${esc(m.imie)}"` : "";
+  const click = m.st && (m.st.s[0] + m.st.s[1] + m.st.d[0] + m.st.d[1]) ? ` data-name="${esc(m.imie)}" role="button" tabindex="0"` : "";
   return `<div class="member tilt${click ? " is-link" : ""}"${click}><div class="avatar">${m.zdjecie ? `<img src="${esc(m.zdjecie)}" alt="${esc(m.imie)}">` : esc(ini)}</div>
     <span class="role">${esc(m.rola)}</span><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p>${statHtml(m.st)}${click ? `<span class="member__more">Profil i pojedynki →</span>` : ""}</div>`;
 }).join("");
@@ -558,6 +558,7 @@ function frame(f) { // najbliższa wczytana klatka
   for (let d = 0; d < NF; d++) for (const i of [Math.round(f) - d, Math.round(f) + d]) { const im = frames[i]; if (im && im.complete && im.naturalWidth) return im; }
   return null;
 }
+const blurC = document.createElement("canvas"), blurG = blurC.getContext("2d");
 function drawLot(p, w, h) { // ujęcie 2 na cały ekran, z lekkim najazdem kamery
   const k = clamp((p - P_CUT) / (P_BACK - P_CUT)), f = Math.round(lerp(LOT_A, LOT_B, k) / 2) * 2;
   let im = null; for (let d = 0; d < 97 && !im; d += 2) for (const i of [f - d, f + d]) { const c = lot[i]; if (c && c.complete && c.naturalWidth) { im = c; break; } }
@@ -565,9 +566,17 @@ function drawLot(p, w, h) { // ujęcie 2 na cały ekran, z lekkim najazdem kamer
   const cover = Math.max(w / im.naturalWidth, h / im.naturalHeight), push = 1.04 + k * .06;
   if (w < h) { // ekran pionowy: tło z rozmytej klatki, cała klatka na szerokość, żeby piłka nie uciekła z kadru
     const bw = im.naturalWidth * cover, bh = im.naturalHeight * cover;
-    x.filter = "blur(18px) brightness(.45)"; x.drawImage(im, (w - bw) / 2, (h - bh) / 2, bw, bh); x.filter = "none";
+    // rozmycie przez zmniejszenie i rozciągnięcie — Safari nie obsługuje ctx.filter
+    blurC.width = 48; blurC.height = Math.round(48 * im.naturalHeight / im.naturalWidth); blurG.drawImage(im, 0, 0, blurC.width, blurC.height);
+    x.imageSmoothingQuality = "high"; x.drawImage(blurC, (w - bw) / 2, (h - bh) / 2, bw, bh);
+    x.fillStyle = "rgba(3,9,26,.55)"; x.fillRect(0, 0, w, h);
     const sc = w / im.naturalWidth * 1.15 * push, iw = im.naturalWidth * sc, ih = im.naturalHeight * sc;
-    x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    const top = (h - ih) / 2, bot = top + ih, F = Math.min(90, ih * .15);
+    x.drawImage(im, (w - iw) / 2, top, iw, ih);
+    for (const [y0, y1] of [[top + F, top], [bot - F, bot]]) { // miękkie przejście ostrej klatki w rozmyte tło
+      const gr = x.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(3,9,26,0)"); gr.addColorStop(1, "rgba(3,9,26,.6)");
+      x.fillStyle = gr; x.fillRect(0, Math.min(y0, y1), w, F);
+    }
   } else { const sc = cover * push, iw = im.naturalWidth * sc, ih = im.naturalHeight * sc; x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); }
 }
 function drawFrame(f, alpha = 1, glow = true, dx = 0) {
