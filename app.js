@@ -201,6 +201,44 @@ $("#sponsorsGrid").innerHTML = D.sponsorzy.map(s => {
   return s.link ? `<a class="sponsor reveal" href="${esc(s.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="sponsor reveal">${inner}</div>`;
 }).join("");
 
+/* ---------- wesprzyj: lista potrzeb dla osób prywatnych ---------- */
+const W = D.wesprzyj || { potrzeby: [], dziekujemy: [] };
+const ICON = {
+  stol: '<path d="M4 20h40M8 20v16M40 20v16M24 14v6M14 20l-2 16M34 20l2 16"/><circle cx="34" cy="10" r="3"/>',
+  pilki: '<circle cx="18" cy="26" r="10"/><circle cx="32" cy="16" r="7"/><path d="M11 22q7 3 14 0"/>',
+  rakietka: '<ellipse cx="20" cy="18" rx="12" ry="13"/><path d="M28 27l10 12"/><circle cx="38" cy="10" r="3"/>',
+  koszulka: '<path d="M16 8l-10 6 4 8 5-3v21h18V19l5 3 4-8-10-6q-4 5-8 5t-8-5z"/>',
+  robot: '<rect x="10" y="16" width="20" height="20" rx="4"/><path d="M20 16V9M16 36v4M24 36v4"/><circle cx="20" cy="26" r="4"/><circle cx="40" cy="20" r="3"/>'
+};
+const helpMail = (subj, body) => `mailto:${K.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+$("#needs").innerHTML = W.potrzeby.map(n => {
+  const p = n.cel ? Math.min(100, Math.round(100 * n.jest / n.cel)) : 0;
+  const stan = n.jest > 0 ? `<b>${n.jest}</b> z ${n.cel} ${esc(n.jedn)}` : `Potrzebujemy: <b>${n.cel}</b> ${esc(n.jedn)} · bądź pierwszy!`;
+  return `<article class="need reveal${n.pilne ? " need--hot" : ""}">
+    ${n.pilne ? '<span class="need__tag">Najpilniejsze</span>' : ""}
+    <svg class="need__ico" viewBox="0 0 48 48" aria-hidden="true">${ICON[n.typ] || ICON.pilki}</svg>
+    <h4>${esc(n.tytul)}</h4><p>${esc(n.opis)}</p>
+    <div class="need__bar" role="progressbar" aria-label="${esc(n.tytul)}: zebrano ${n.jest} z ${n.cel}" aria-valuemin="0" aria-valuemax="${n.cel}" aria-valuenow="${n.jest}"><i style="--p:${p}%"></i></div>
+    <div class="need__stan">${stan}</div>
+    <a class="btn btn--red btn--sm" href="${esc(helpMail(`Chcę pomóc: ${n.tytul}`, `Dzień dobry,\n\nchcę pomóc w zbiórce „${n.tytul}”.\nMogę: \n\nPozdrawiam`))}">Chcę pomóc</a>
+  </article>`;
+}).join("");
+const konto = (W.konto || "").trim();
+$("#ways").innerHTML = [
+  { t: "Przynieś sprzęt", d: "Nowy albo używany w dobrym stanie: piłki, rakietki, siatki, stół. Przekaż go trenerowi na treningu albo napisz, a ustalimy odbiór.", b: "Mam sprzęt", m: "Chcę przekazać sprzęt" },
+  { t: "Wpłać darowiznę", d: konto ? "Przelew na konto klubu. W tytule wpisz „Darowizna” i cel, np. „na piłeczki”." : "Chcesz dorzucić się do stołu albo piłeczek? Napisz do nas, a podamy numer konta klubu.", b: konto ? "" : "Napisz do nas", m: "Chcę wpłacić darowiznę", konto },
+  { t: "Daj swój czas", d: "Podwózka na mecz wyjazdowy, pomoc przy turnieju, zdjęcia z meczów, drobne naprawy. Każda para rąk się przyda.", b: "Chcę pomóc", m: "Chcę pomóc jako wolontariusz" }
+].map((w, i) => `<div class="way reveal"><span class="way__nr">0${i + 1}</span><h4>${w.t}</h4><p>${w.d}</p>
+  ${w.konto ? `<div class="way__acc"><code>${esc(w.konto)}</code><button type="button" class="way__copy" data-acc="${esc(w.konto.replace(/\s/g, ""))}">Kopiuj</button></div>` : ""}
+  ${w.b ? `<a class="btn btn--ghost btn--sm" href="${esc(helpMail(w.m, "Dzień dobry,\n\n"))}">${w.b}</a>` : ""}</div>`).join("");
+$$(".way__copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.acc); b.textContent = "Skopiowano ✓"; } catch { b.textContent = "Zaznacz i skopiuj"; }
+}));
+if (W.dziekujemy?.length) {
+  const th = $("#thanks"); th.hidden = false;
+  th.innerHTML = `<h4>Dziękujemy!</h4><ul>${W.dziekujemy.map(d => `<li><b>${esc(d.kto)}</b> · ${esc(d.co)}</li>`).join("")}</ul>`;
+}
+
 /* ---------- galeria z powiększeniem ---------- */
 const GAL = D.galeria || [];
 $("#galleryGrid").innerHTML = GAL.map((g, i) => `<button class="gallery__item" data-i="${i}" style="aspect-ratio:${g.w}/${g.h}" aria-label="Powiększ: ${esc(g.opis)}">

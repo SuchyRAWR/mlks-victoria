@@ -86,5 +86,21 @@ window.DANE = {
     { nazwa: "Gmina Jelcz-Laskowice", logo: "", link: "" },
     { nazwa: "Twoja firma tutaj", logo: "", link: "" },
     { nazwa: "Twoja firma tutaj", logo: "", link: "" }
-  ]
+  ],
+
+  // Dział „Wesprzyj” dla rodziców i osób prywatnych.
+  // jest = ile już mamy, cel = ile potrzebujemy (cele do potwierdzenia przez trenera).
+  // Po każdym przekazaniu zwiększ "jest". pilne: true = wyróżnienie. Usuń wpis, gdy cel osiągnięty.
+  wesprzyj: {
+    konto: "",   // [UZUPEŁNIJ] numer konta klubu, np. "12 3456 7890 1234 5678 9012 3456". Pusty = „napisz, podamy numer”.
+    potrzeby: [
+      { typ: "stol", tytul: "Zbieramy na stół", opis: "Więcej stołów to więcej dzieci na jednym treningu i szansa na nową grupę. Przyjmiemy też używany stół w dobrym stanie.", jest: 0, cel: 1, jedn: "stół", pilne: true },
+      { typ: "pilki", tytul: "Brakuje piłeczek", opis: "Piłki na treningu szybko się zużywają i pękają. Przydadzą się plastikowe piłki 40+: treningowe albo meczowe (3*).", jest: 0, cel: 300, jedn: "szt." },
+      { typ: "rakietka", tytul: "Rakietki dla początkujących", opis: "Żeby każde dziecko na pierwszym treningu miało czym grać, zanim rodzice kupią mu własną.", jest: 0, cel: 10, jedn: "szt." },
+      { typ: "koszulka", tytul: "Koszulki dla szkółki", opis: "Jednakowe koszulki w barwach Victorii na treningi i pierwsze turnieje dzieci.", jest: 0, cel: 20, jedn: "szt." },
+      { typ: "robot", tytul: "Robot treningowy", opis: "Wyrzutnia piłek pozwala ćwiczyć bez partnera i powtarzać jedno uderzenie setki razy, a trener może pracować z kilkoma osobami naraz.", jest: 0, cel: 1, jedn: "szt." }
+    ],
+    // Podziękowania pokazywane pod listą (tylko za zgodą darczyńcy), np. { kto: "Rodzice Zosi", co: "50 piłeczek" }. Pusta lista = sekcja ukryta.
+    dziekujemy: []
+  }
 };
