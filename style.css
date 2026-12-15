@@ -334,3 +334,22 @@ td.pkt{font-family:var(--head);font-weight:900;font-size:1.3rem;color:var(--red)
 .leader__pos{font-family:var(--head);font-style:italic;font-weight:900;font-size:2.4rem;color:var(--red2);line-height:1}
 .leader strong{font-family:var(--head);font-size:2rem}
 .leader--1{background:linear-gradient(120deg,rgba(255,196,0,.3),rgba(255,255,255,.04))}.leader--1 .leader__pos{color:#ffc400}
+
+/* galeria */
+.gallery{background:var(--light)}
+.gallery .head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.gallery__grid{columns:3 300px;column-gap:1rem}
+.gallery__item{display:block;width:100%;margin:0 0 1rem;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#dfe5f0;break-inside:avoid;box-shadow:0 14px 30px -18px rgba(11,31,68,.6)}
+.gallery__item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .4s}
+.gallery__item:hover img,.gallery__item:focus-visible img{transform:scale(1.06);filter:saturate(1.15)}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(4,10,26,.94);display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:1rem}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;min-width:0}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 30px 80px -20px #000}
+.lightbox figcaption{color:#c9d4ee;font-size:.9rem;text-align:center}
+.lightbox__nav,.lightbox__x{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:2rem;line-height:1;cursor:pointer;transition:background .2s}
+.lightbox__nav:hover,.lightbox__x:hover{background:var(--red)}
+.lightbox__x{position:absolute;top:1rem;right:1rem}
+@media (max-width:700px){.lightbox{grid-template-columns:1fr;padding:.5rem}.lightbox__nav{position:absolute;bottom:1.2rem}.lightbox__prev{left:1.2rem}.lightbox__next{right:1.2rem}}
+
+.hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}

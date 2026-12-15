@@ -38,13 +38,39 @@ const autoNews = LG.druzyny.flatMap(t => t.mecze.filter(m => m.wynik).map(m => {
     tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\nWynik z serwisu ligowego DOZTS.` };
 })).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
 
-const news = [...D.aktualnosci, ...autoNews].sort((a, b) => b.data.localeCompare(a.data));
-$("#newsGrid").innerHTML = news.map((n, i) => `
-  <article class="card reveal" data-cat="${esc(n.kategoria)}" data-i="${i}" tabindex="0" role="button" aria-label="Czytaj: ${esc(n.tytul)}">
+let news = [];
+const renderNews = (extra = []) => {
+  news = [...extra, ...D.aktualnosci, ...autoNews].sort((a, b) => b.data.localeCompare(a.data));
+  const f = $(".news .chip.is-on")?.dataset.f || "*";
+  $("#newsGrid").innerHTML = news.map((n, i) => `
+  <article class="card reveal${extra.length ? " is-in" : ""}${f !== "*" && n.kategoria !== f ? " is-hidden" : ""}" data-cat="${esc(n.kategoria)}" data-i="${i}" tabindex="0" role="button" aria-label="Czytaj: ${esc(n.tytul)}">
     <span class="card__tag card__tag--${esc(n.kategoria)}">${esc(n.kategoria)}</span>
     <time datetime="${esc(n.data)}">${fmtDate(n.data)}</time>
     <h3>${esc(n.tytul)}</h3><p>${esc(n.tresc)}</p><span class="card__more">Czytaj dalej →</span>
   </article>`).join("");
+};
+renderNews();
+/* CSV opublikowanego arkusza Google: "data,kategoria,tytul,tresc"; pola w cudzysłowach mogą mieć przecinki i nowe linie */
+const parseCSV = t => {
+  const rows = [[]]; let f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { rows.at(-1).push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; rows.at(-1).push(f); f = ""; rows.push([]); }
+    else f += c;
+  }
+  rows.at(-1).push(f);
+  return rows.filter(r => r.some(x => x.trim()));
+};
+if (D.aktualnosciArkusz) fetch(D.aktualnosciArkusz).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+  const [head, ...rows] = parseCSV(t), col = k => head.findIndex(h => h.trim().toLowerCase() === k);
+  const [cd, ck, ct, cr] = ["data", "kategoria", "tytul", "tresc"].map(col);
+  const extra = rows.map(r => ({ data: (r[cd] || "").trim(), kategoria: /rozgr/i.test(r[ck] || "") ? "Rozgrywki" : "Ogłoszenie", tytul: (r[ct] || "").trim(), tresc: (r[cr] || "").trim() }))
+    .filter(n => /^\d{4}-\d{2}-\d{2}$/.test(n.data) && n.tytul);
+  if (extra.length) renderNews(extra);
+}).catch(err => console.warn("Arkusz aktualności niedostępny:", err));
 
 const pct = st => { const n = st ? st.s[0] + st.s[1] : 0; return n ? st.s[0] / n : -1; };
 const people = [...D.czlonkowie, ...LG.zawodnicy.map(z => ({ imie: z.imie, rola: z.plec === "K" ? "Zawodniczka" : "Zawodnik", opis: z.druzyny.map(d => `Drużyna ${roman(d)}`).join(" · "), st: z.staty }))];
@@ -121,6 +147,24 @@ $("#sponsorsGrid").innerHTML = D.sponsorzy.map(s => {
   return s.link ? `<a class="sponsor reveal" href="${esc(s.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="sponsor reveal">${inner}</div>`;
 }).join("");
 
+/* ---------- galeria z powiększeniem ---------- */
+const GAL = D.galeria || [];
+$("#galleryGrid").innerHTML = GAL.map((g, i) => `<button class="gallery__item" data-i="${i}" style="aspect-ratio:${g.w}/${g.h}" aria-label="Powiększ: ${esc(g.opis)}">
+  <img src="img/galeria/${esc(g.plik)}_m.webp" width="${g.w}" height="${g.h}" alt="${esc(g.opis)}" loading="lazy" decoding="async"></button>`).join("");
+const lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
+let lbI = 0, lbBack = null;
+const lbShow = i => { lbI = (i + GAL.length) % GAL.length; const g = GAL[lbI]; lbImg.src = `img/galeria/${g.plik}.webp`; lbImg.alt = g.opis; lbCap.textContent = `${g.opis} · ${lbI + 1}/${GAL.length}`; };
+const lbClose = () => { lb.hidden = true; document.body.style.overflow = ""; lbBack?.focus(); };
+$("#galleryGrid").addEventListener("click", e => { const b = e.target.closest(".gallery__item"); if (!b) return; lbBack = b; lbShow(+b.dataset.i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lightbox__x", lb).focus(); });
+lb.addEventListener("click", e => {
+  if (e.target.closest(".lightbox__prev")) lbShow(lbI - 1); else if (e.target.closest(".lightbox__next")) lbShow(lbI + 1);
+  else if (e.target === lb || e.target.closest(".lightbox__x")) lbClose();
+});
+document.addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") lbClose(); if (e.key === "ArrowLeft") lbShow(lbI - 1); if (e.key === "ArrowRight") lbShow(lbI + 1); });
+let lbX = null; // przesuwanie palcem na telefonie
+lb.addEventListener("touchstart", e => lbX = e.touches[0].clientX, { passive: true });
+lb.addEventListener("touchend", e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); lbX = null; });
+
 /* ---------- filtry, zakładki, modal ---------- */
 $$(".news .chip").forEach(b => b.onclick = () => {
   $$(".news .chip").forEach(x => x.classList.toggle("is-on", x === b));
@@ -148,15 +192,34 @@ $("#newsGrid").addEventListener("keydown", e => { const c = e.target.closest(".c
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".modal__x")) closeModal(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-/* ---------- formularz: brak serwera, więc składamy e-mail ---------- */
-$("#signupForm").addEventListener("submit", e => {
+/* ---------- formularz: wysyłka e-mailem przez Web3Forms (bez własnego serwera) ---------- */
+$("#signupForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target, msg = $(".form__msg", f);
-  if (!f.checkValidity()) { msg.style.color = "#e3141f"; msg.textContent = "Uzupełnij wymagane pola i zaznacz zgodę."; f.reportValidity(); return; }
+  const f = e.target, msg = $(".form__msg", f), btn = $("button[type=submit]", f);
+  const say = (t, ok) => { msg.style.color = ok ? "#1a7f37" : "#e3141f"; msg.textContent = t; };
+  if (!f.checkValidity()) { say("Uzupełnij wymagane pola i zaznacz zgodę."); f.reportValidity(); return; }
   const d = new FormData(f);
+  if (d.get("botcheck")) return; // pułapka na boty: ukryte pole wypełniają tylko automaty
   const body = `Zgłoszenie na trening\n\nUczestnik: ${d.get("imie")}\nWiek: ${d.get("wiek")}\nGrupa: ${d.get("grupa")}\nTelefon: ${d.get("telefon")}\nE-mail: ${d.get("email")}\nUwagi: ${d.get("uwagi")}`;
-  location.href = `mailto:${K.email}?subject=${encodeURIComponent("Zapis na trening — " + d.get("imie"))}&body=${encodeURIComponent(body)}`;
-  msg.style.color = "#1a7f37"; msg.textContent = "Otwieramy Twój program pocztowy — wystarczy kliknąć „Wyślij”. Do zobaczenia przy stole! 🏓";
+  const subject = "Zapis na trening — " + d.get("imie");
+  if (!K.formularzKlucz) {
+    location.href = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    say("Otwieramy Twój program pocztowy — wystarczy kliknąć „Wyślij”. Do zobaczenia przy stole! 🏓", true);
+    return;
+  }
+  btn.disabled = true; say("Wysyłamy…", true);
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: K.formularzKlucz, subject, from_name: "Strona MLKS Victoria", replyto: d.get("email") || undefined,
+        "Uczestnik": d.get("imie"), "Wiek": d.get("wiek"), "Grupa": d.get("grupa"), "Telefon": d.get("telefon"), "E-mail": d.get("email"), "Uwagi": d.get("uwagi") })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.success) throw new Error(j.message || r.status);
+    f.reset(); say("Dziękujemy! Zgłoszenie dotarło do klubu — odezwiemy się wkrótce. Do zobaczenia przy stole! 🏓", true);
+  } catch (err) {
+    say(`Nie udało się wysłać (${err.message}). Napisz do nas: ${K.email} lub zadzwoń: ${K.telefon}.`);
+  } finally { btn.disabled = false; }
 });
 
 /* ---------- nawigacja ---------- */

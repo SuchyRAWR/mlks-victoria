@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <a href="#zapisy">Zapisy</a>
     <a href="#zasady">Zasady</a>
     <a href="#czlonkowie">Członkowie</a>
+    <a href="#galeria">Galeria</a>
     <a href="#tabela">Tabela i wyniki</a>
     <a href="#sponsorzy">Sponsorzy</a>
     <a href="#kontakt">Kontakt</a>
@@ -158,6 +159,7 @@
         <label>Telefon kontaktowy<input name="telefon" type="tel" required autocomplete="tel"></label>
         <label>E-mail<input name="email" type="email" autocomplete="email"></label>
         <label>Uwagi (np. doświadczenie)<textarea name="uwagi" rows="3"></textarea></label>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="check"><input type="checkbox" name="rodo" required> Wyrażam zgodę na kontakt w sprawie zapisu.</label>
         <button class="btn btn--red magnet" type="submit">Wyślij zgłoszenie 🏓</button>
         <p class="form__msg" role="status"></p>
@@ -220,6 +222,21 @@
       <button class="chip is-active" data-sort="az">A–Z</button><button class="chip" data-sort="win">Najwięcej wygranych</button><button class="chip" data-sort="pct">Skuteczność</button>
     </div>
     <div class="members__grid" id="membersGrid"></div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="section gallery" id="galeria">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">Z życia klubu</p><h2 class="h2">Gale<em>ria</em></h2></div>
+      <a class="btn btn--ghost-dark" href="https://www.facebook.com/profile.php?id=61586157008576&amp;sk=photos" target="_blank" rel="noopener">Więcej na Facebooku →</a></div>
+    <div class="gallery__grid" id="galleryGrid"></div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Zdjęcie z galerii">
+    <button class="lightbox__x" aria-label="Zamknij">×</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Poprzednie zdjęcie">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" aria-label="Następne zdjęcie">›</button>
   </div>
 </section>
 
@@ -292,8 +309,8 @@
 
 <div class="cursor-ball" aria-hidden="true"></div>
 
-<script src="dane.js?v=5"></script>
+<script src="dane.js?v=7"></script>
 <script src="liga.js?v=6"></script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
