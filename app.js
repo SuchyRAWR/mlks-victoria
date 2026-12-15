@@ -32,10 +32,23 @@ const short = n => n.replace("MLKS Victoria Jelcz-Laskowice", "Victoria");
 const roman = n => ["I", "II", "III", "IV", "V"][+(n.match(/ (\d)$/) || [0, 1])[1] - 1];
 const score = m => { const [h, a] = m.wynik.split(":").map(Number), home = ours(m.dom); return { our: home ? h : a, their: home ? a : h, opp: home ? m.gosc : m.dom }; };
 const verb = (o, t) => o > t ? "wygrywa" : o < t ? "przegrywa" : "remisuje";
+const REL = LG.relacje || {};
+const won = p => +p.wynik[0] > +p.wynik[2];
+/* relacja z meczu: kto ile wygrał + lista pojedynków (dane z pojedynków naszych zawodników w serwisie DOZTS) */
+const report = m => {
+  const r = REL[m.id];
+  if (!r) return "";
+  const tally = {};
+  r.poj.filter(won).forEach(p => p.nasi.forEach(n => { const t = tally[n] ||= { s: 0, d: 0 }; t[p.nasi.length > 1 ? "d" : "s"]++; }));
+  const best = Object.entries(tally).sort((a, b) => b[1].s - a[1].s || b[1].d - a[1].d)
+    .map(([n, t]) => `${n} ${t.s}${t.d ? ` + ${t.d} w deblu` : ""}`).join(", ");
+  const lines = r.poj.map(p => `${won(p) ? "✔" : "✖"} ${p.nasi.join(" / ")} – ${p.rywale.join(" / ")}  ${p.wynik}${p.sety ? ` (${p.sety})` : ""}`);
+  return `${best ? `Wygrane pojedynki: ${best}.\n\n` : ""}Pojedynki:\n${lines.join("\n")}\n\n`;
+};
 const autoNews = LG.druzyny.flatMap(t => t.mecze.filter(m => m.wynik).map(m => {
   const { our, their, opp } = score(m);
   return { data: m.termin.slice(0, 10), kategoria: "Rozgrywki", tytul: `${short(t.nazwa)} ${verb(our, their)} ${our}:${their} z ${opp}`,
-    tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\nWynik z serwisu ligowego DOZTS.` };
+    tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\n${report(m)}Wynik z serwisu ligowego DOZTS.` };
 })).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
 
 let news = [];
@@ -85,8 +98,9 @@ const statHtml = st => {
 };
 const renderPeople = list => $("#membersGrid").innerHTML = list.map(m => {
   const ini = m.imie.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  return `<div class="member tilt"><div class="avatar">${m.zdjecie ? `<img src="${esc(m.zdjecie)}" alt="${esc(m.imie)}">` : esc(ini)}</div>
-    <span class="role">${esc(m.rola)}</span><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p>${statHtml(m.st)}</div>`;
+  const click = m.st && (m.st.s[0] + m.st.s[1] + m.st.d[0] + m.st.d[1]) ? ` data-name="${esc(m.imie)}" role="button" tabindex="0" aria-label="Profil: ${esc(m.imie)}"` : "";
+  return `<div class="member tilt${click ? " is-link" : ""}"${click}><div class="avatar">${m.zdjecie ? `<img src="${esc(m.zdjecie)}" alt="${esc(m.imie)}">` : esc(ini)}</div>
+    <span class="role">${esc(m.rola)}</span><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p>${statHtml(m.st)}${click ? `<span class="member__more">Profil i pojedynki →</span>` : ""}</div>`;
 }).join("");
 renderPeople(people);
 if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
@@ -97,7 +111,7 @@ if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
   const top = people.filter(m => m.st && m.st.s[0]).sort((a, b) => b.st.s[0] - a.st.s[0] || pct(b.st) - pct(a.st)).slice(0, 3);
   const L = $("#leaders"); L.hidden = false;
   L.innerHTML = `<p class="leaders__title">Liderzy sezonu · wygrane single</p>` + top.map((m, i) =>
-    `<div class="leader leader--${i + 1}"><span class="leader__pos">${i + 1}</span><div><b>${esc(m.imie)}</b><small>${esc(m.opis)}</small></div><strong>${m.st.s[0]}<small>/${m.st.s[0] + m.st.s[1]}</small></strong></div>`).join("");
+    `<div class="leader leader--${i + 1}" data-name="${esc(m.imie)}" role="button" tabindex="0"><span class="leader__pos">${i + 1}</span><div><b>${esc(m.imie)}</b><small>${esc(m.opis)}</small></div><strong>${m.st.s[0]}<small>/${m.st.s[0] + m.st.s[1]}</small></strong></div>`).join("");
 }
 /* zawodnik miesiąca: ostatni miesiąc z rozegranymi pojedynkami; 2 pkt za wygrany singiel, 1 za debel */
 {
@@ -111,6 +125,7 @@ if (people.some(m => m.st && m.st.s[0] + m.st.s[1])) {
     const { m, sw, sl, dw, dl, pc } = cand[0], [y, mo] = month.split("-");
     const ini = m.imie.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
     const P = $("#potm"); P.hidden = false;
+    P.dataset.name = m.imie; P.setAttribute("role", "button"); P.tabIndex = 0;
     P.innerHTML = `<div class="potm__badge">🏆</div><div class="avatar">${esc(ini)}</div>
       <div class="potm__txt"><p class="potm__k">Zawodnik miesiąca · ${MONTHS[+mo - 1]} ${y}</p><h3>${esc(m.imie)}</h3><p>${esc(m.opis)}</p></div>
       <dl class="potm__nums"><div><dt>Single</dt><dd>${sw}–${sl}</dd></div><div><dt>Debel</dt><dd>${dw}–${dl}</dd></div><div><dt>Skuteczność</dt><dd>${Math.round(pc * 100)}%</dd></div></dl>`;
@@ -217,6 +232,7 @@ const openNews = i => {
   $(".modal__meta", modal).textContent = `${n.kategoria} · ${fmtDate(n.data)}`;
   $("#modalTitle").textContent = n.tytul;
   $(".modal__body", modal).textContent = n.tresc;
+  $(".modal__box", modal).classList.remove("modal__box--wide");
   modal.hidden = false; $(".modal__x", modal).focus();
 };
 const closeModal = () => { modal.hidden = true; lastFocus?.focus(); };
@@ -224,6 +240,50 @@ $("#newsGrid").addEventListener("click", e => { const c = e.target.closest(".car
 $("#newsGrid").addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openNews(+c.dataset.i); } });
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".modal__x")) closeModal(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+/* ---------- profil zawodnika: wszystkie pojedynki sezonu z relacji meczowych ---------- */
+const MATCH = {};
+LG.druzyny.forEach(t => t.mecze.forEach(m => { if (m.id) MATCH[m.id] = m; }));
+const openProfile = name => {
+  const z = LG.zawodnicy.find(x => x.imie === name);
+  if (!z) return;
+  lastFocus = document.activeElement;
+  const games = Object.entries(REL).flatMap(([id, r]) => r.poj.filter(p => p.nasi.includes(name)).map(p => ({ ...p, id, data: r.data, liga: r.liga })))
+    .sort((a, b) => a.data.localeCompare(b.data) || a.nr - b.nr);
+  const st = z.staty, sg = games.filter(g => g.nasi.length === 1);
+  // wykres formy: każdy singiel to słupek w górę (wygrana) lub w dół (porażka), wysokość = przewaga setów
+  const W = Math.max(sg.length * 18, 120);
+  const chart = sg.length ? `<svg class="pchart" viewBox="0 0 ${W} 80" role="img" aria-label="Forma w singlu: ${sg.filter(won).length} wygranych z ${sg.length}">
+    <line x1="0" y1="40" x2="${W}" y2="40" />${sg.map((g, i) => {
+      const d = Math.abs(+g.wynik[0] - +g.wynik[2]) || 1, h = 10 + d * 9, w = won(g);
+      return `<rect class="${w ? "w" : "p"}" x="${i * 18 + 3}" y="${w ? 40 - h : 40}" width="12" height="${h}" rx="3"><title>${esc(fmtDate(g.data))}: ${esc(g.rywale.join(" / "))} ${g.wynik}</title></rect>`;
+    }).join("")}</svg>` : "";
+  const riv = {};
+  sg.forEach(g => { const k = g.rywale[0], r = riv[k] ||= [0, 0]; r[won(g) ? 0 : 1]++; });
+  const rivals = Object.entries(riv).filter(([, r]) => r[0] + r[1] > 1).sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1]).slice(0, 4);
+  let lastId;
+  const rows = [...games].reverse().map(g => {
+    const m = MATCH[g.id], head = g.id !== lastId ? `<li class="pgame__head">${esc(fmtDate(g.data))} · ${m ? `${esc(short(m.dom))} – ${esc(short(m.gosc))} ${esc(m.wynik || "")}` : esc(g.liga)}</li>` : "";
+    lastId = g.id;
+    const partner = g.nasi.filter(n => n !== name);
+    return head + `<li class="pgame ${won(g) ? "is-w" : "is-p"}"><span class="pgame__k">${partner.length ? "Debel" : "Singiel"}</span>
+      <span class="pgame__vs">${partner.length ? `w parze: ${esc(partner.join(", "))} · ` : ""}vs ${esc(g.rywale.join(" / "))}</span>
+      <b>${esc(g.wynik)}</b><small>${esc(g.sety)}</small></li>`;
+  }).join("");
+  $(".modal__meta", modal).textContent = `${z.plec === "K" ? "Zawodniczka" : "Zawodnik"} · ${z.druzyny.map(d => "Drużyna " + roman(d)).join(", ")}`;
+  $("#modalTitle").textContent = name;
+  $(".modal__box", modal).classList.add("modal__box--wide");
+  $(".modal__body", modal).innerHTML = `<div class="prof">
+    <dl class="prof__nums"><div><dt>Single</dt><dd>${st.s[0]}–${st.s[1]}</dd></div><div><dt>Debel</dt><dd>${st.d[0]}–${st.d[1]}</dd></div>
+      <div><dt>Sety</dt><dd>${st.sety[0]}:${st.sety[1]}</dd></div><div><dt>Skuteczność</dt><dd>${pct(st) >= 0 ? Math.round(pct(st) * 100) + "%" : "–"}</dd></div></dl>
+    ${chart ? `<h4>Forma w singlu <small>od początku sezonu →</small></h4>${chart}` : ""}
+    ${rivals.length ? `<h4>Najczęstsi rywale</h4><ul class="prof__riv">${rivals.map(([n, r]) => `<li>${esc(n)} <b>${r[0]}–${r[1]}</b></li>`).join("")}</ul>` : ""}
+    <h4>Pojedynki w sezonie</h4><ol class="pgames">${rows}</ol>
+    <p class="prof__src">Dane: <a href="https://liga.dozts.pl/index.php?action=player&id=${+z.id}" target="_blank" rel="noopener">profil zawodnika w serwisie DOZTS</a></p></div>`;
+  modal.hidden = false; $(".modal__x", modal).focus();
+};
+$("#czlonkowie").addEventListener("click", e => { const c = e.target.closest("[data-name]"); if (c) openProfile(c.dataset.name); });
+$("#czlonkowie").addEventListener("keydown", e => { const c = e.target.closest("[data-name]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProfile(c.dataset.name); } });
 
 /* ---------- formularz: wysyłka e-mailem przez Web3Forms (bez własnego serwera) ---------- */
 $("#signupForm").addEventListener("submit", async e => {

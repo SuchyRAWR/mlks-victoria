@@ -105,6 +105,36 @@ def field(page, label):
 SURNAME = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ-]+\b")
 
 
+PERSON = re.compile(r"((?:[A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ-]+\s+)+)([A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+(?:-[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+)?)")
+
+
+def persons(cell):  # „PIESZCZYŃSKI Bartosz ADAMOWSKI Jerzy” → ["Bartosz Pieszczyński", "Jerzy Adamowski"]
+    return [title_case(m.group(1) + m.group(2)) for m in PERSON.finditer(cell)]
+
+
+def player_bouts(page, raw):
+    """Pojedynki ze strony zawodnika, widziane od strony Victorii: (mecz, data, liga, nr, nasi, rywale, wynik, sety)."""
+    out, match, date, liga = [], None, "", ""
+    for t in tables(page):
+        for r in t["rows"]:
+            c = [x[0] for x in r]
+            if len(c) == 1:
+                d = re.findall(r"\d{4}-\d{2}-\d{2}", c[0])
+                match, date, liga = link_id(r[0][1], "match"), (d[-1] if d else ""), c[0].split(" |")[0]
+                continue
+            i = next((k for k in range(len(c) - 1, 2, -1) if re.match(r"^\d:\d\b", c[k])), None)
+            if i is None or match is None or (raw not in c[i - 3] and raw not in c[i - 1]):
+                continue
+            mine_left = raw in c[i - 3]
+            us, them = (c[i - 3], c[i - 1]) if mine_left else (c[i - 1], c[i - 3])
+            a, b = c[i][:3].split(":")
+            sets = re.findall(r"(\d+):(\d+)", c[i][3:])
+            sets = ", ".join(f"{x}:{y}" if mine_left else f"{y}:{x}" for x, y in sets)
+            out.append((match, date, liga, int(c[0]) if c[0].isdigit() else 0, persons(us), persons(them),
+                        f"{a}:{b}" if mine_left else f"{b}:{a}", sets))
+    return out
+
+
 def player_stats(page, raw):
     """Bilans zawodnika w bieżącym sezonie z jego strony: gry pojedyncze, debel, sety, forma (5 ostatnich singli)."""
     st = {"s": [0, 0], "d": [0, 0], "sety": [0, 0], "forma": "", "mies": {}}
@@ -200,7 +230,7 @@ def main():
                 continue
             phase = phase or link_id(r[1][1], "phase")
             home, _, away = r[4][0].partition(" - ")
-            t["mecze"].append({"termin": r[3][0], "kolejka": r[2][0], "dom": home.strip(), "gosc": away.strip(), "wynik": r[5][0] or None})
+            t["mecze"].append({"termin": r[3][0], "kolejka": r[2][0], "dom": home.strip(), "gosc": away.strip(), "wynik": r[5][0] or None, "id": link_id(r[5][1], "match")})
         t["tabela"], t["liga"] = [], ""
         if phase:
             raw = fetch("phase", phase)
@@ -213,9 +243,17 @@ def main():
                     t["tabela"].append({"miejsce": c[0], "druzyna": c[1], "m": c[2], "pkt": c[3], "w": c[4], "r": c[5], "p": c[6], "gry": c[7], "sety": c[9]})
         print(f"{t['nazwa']}: {t['liga'] or '?'}, {len(t['tabela'])} drużyn w tabeli, {len(t['mecze'])} meczów", file=sys.stderr)
 
+    relacje = {}  # mecz → pojedynki z udziałem Victorii (każdy pojedynek ma naszego zawodnika, więc lista jest pełna)
     for p in players:  # w których drużynach gra zawodnik
         p["druzyny"] = [t["nazwa"] for t in teams if p["imie"] in t["sklad"]]
-        p["staty"] = player_stats(fetch("player", p["id"]), p.pop("raw")) if p["id"] else None
+        raw = p.pop("raw")
+        page = fetch("player", p["id"]) if p["id"] else ""
+        p["staty"] = player_stats(page, raw) if page else None
+        for m, d, liga, nr, us, them, w, s in (player_bouts(page, raw) if page else []):
+            relacje.setdefault(str(m), {"data": d, "liga": liga, "poj": {}})["poj"][nr] = {"nr": nr, "nasi": us, "rywale": them, "wynik": w, "sety": s}
+    for r in relacje.values():
+        r["poj"] = [r["poj"][k] for k in sorted(r["poj"])]
+    print(f"Relacje: {len(relacje)} meczów, {sum(len(r['poj']) for r in relacje.values())} pojedynków", file=sys.stderr)
     print(f"Statystyki: {sum(1 for p in players if p['staty'] and sum(p['staty']['s'] + p['staty']['d']))} zawodników z pojedynkami", file=sys.stderr)
 
     data = {
@@ -224,6 +262,7 @@ def main():
         "klub": {k: field(club, label) for k, label in [("email", "Adres e-mail:"), ("telefon", "Numer telefonu komórkowego:"), ("osoba", "Osoba kontaktowa:")]},
         "druzyny": teams,
         "zawodnicy": players,
+        "relacje": relacje,
     }
     assert teams and players, "Nie znaleziono drużyn lub zawodników — zmienił się układ strony ligi?"
     cal = calendar(teams)
