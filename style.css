@@ -351,7 +351,10 @@ td.pkt{font-family:var(--head);font-weight:900;font-size:1.3rem;color:var(--red)
 .hero.is-paddle,.hero.is-paddle .hero__content{cursor:none}
 .hero.is-paddle a,.hero.is-paddle button{cursor:pointer}
 .hero__hint{position:absolute;right:6vw;bottom:72px;z-index:2;font:600 .85rem var(--body);color:rgba(255,255,255,.75);letter-spacing:.05em;pointer-events:none;transition:opacity .6s}
-.hero__hint.is-done{opacity:0}
+.hero__hint.is-score{font:800 italic 1.3rem var(--head);letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.hero__hint.is-score::after{content:none}
+.hero__hint.is-record{color:#ffd54a;animation:rekord .5s var(--ease)}
+@keyframes rekord{from{transform:scale(1.35)}to{transform:none}}
 @media (hover:none){.hero__hint::after{content:" — dotknij i przesuń"}}
 @media (prefers-reduced-motion:reduce){.hero__hint{display:none}}
 .hero__canvas{z-index:3;pointer-events:none} /* piłki i paletka nad logo i tekstem; kliknięcia przechodzą niżej */

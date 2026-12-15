@@ -277,12 +277,20 @@ function drawBall(ctx, x, y, r, rot = 0, alpha = 1) {
   ctx.beginPath(); ctx.arc(0, 0, r * .62, -.9, .9); ctx.stroke(); // „logo” na piłce pokazuje rotację
   ctx.restore();
 }
-const PAD_R = 24, G = 1400, E_WALL = .82, E_PAD = 1.05;
+const PAD_R = 24, G = 1400, E_WALL = .82, E_PAD = 1.05, E_FLOOR = .55;
 const balls = Array.from({ length: matchMedia("(max-width:700px)").matches ? 4 : 6 }, (_, i) => ({
   x: 0, y: 0, vx: (Math.random() - .5) * 500, vy: -300 - Math.random() * 500, r: 11 + Math.random() * 7, a: Math.random() * 6, spin: (Math.random() - .5) * 8, seed: i
 }));
 const pad = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false, ang: 0 };
-const rings = []; let hits = 0, placed = false;
+const rings = []; let placed = false, streak = 0, best = 0;
+// seria = odbicia z rzędu, dopóki żadna odbita piłka nie spadnie na podłogę; rekord zostaje w przeglądarce
+try { best = +localStorage.getItem("victoria-rekord") || 0; } catch {}
+const showScore = rec => {
+  if (!hint) return;
+  hint.classList.add("is-score"); hint.classList.toggle("is-record", !!rec);
+  hint.textContent = rec ? `🏆 Nowy rekord: ${best}!` : `Seria: ${streak} · Rekord: ${best}`;
+};
+if (hint && best) hint.textContent += ` · Rekord: ${best}`;
 heroEl.addEventListener("pointermove", e => {
   const r = heroEl.getBoundingClientRect(); pad.x = e.clientX - r.left; pad.y = e.clientY - r.top;
   // nad przyciskami i linkami zwykły kursor, w pozostałej części hero paletka
@@ -307,6 +315,7 @@ function heroFrame(t) {
   const w = hero.clientWidth, h = hero.clientHeight, dpr = Math.min(devicePixelRatio, 2);
   if (hero.width !== w * dpr) { hero.width = w * dpr; hero.height = h * dpr; }
   const dt = Math.min(.033, (t - last) / 1000 || .016); last = t;
+  const fl = h - 22; // podłoga nad czerwonym paskiem, który nachodzi na dół hero
   if (!placed) { balls.forEach((b, i) => { b.x = w * (.35 + .6 * (i + .5) / balls.length); b.y = h * (.2 + .3 * Math.random()); }); placed = true; }
   // prędkość paletki z ruchu kursora (wygładzona)
   if (pad.px > -999) { pad.vx = lerp(pad.vx, (pad.x - pad.px) / dt, .5); pad.vy = lerp(pad.vy, (pad.y - pad.py) / dt, .5); }
@@ -318,8 +327,11 @@ function heroFrame(t) {
     if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * E_WALL; }
     if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * E_WALL; }
     if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * E_WALL; }
-    if (b.y > h - b.r) { // podłoga: piłka zawsze podskakuje, żeby scena żyła także bez gracza
-      b.y = h - b.r; b.vy = -Math.max(Math.abs(b.vy) * E_WALL, 650 + Math.random() * 450); b.vx += (Math.random() - .5) * 200;
+    if (b.y > fl - b.r) { // podłoga: każde odbicie niższe, po kilku piłka leży i toczy się do zatrzymania
+      if (b.live) { b.live = false; if (streak) { streak = 0; showScore(); } }
+      b.y = fl - b.r;
+      if (b.vy > 160) b.vy = -b.vy * E_FLOOR;
+      else { b.vy = 0; b.vx *= Math.pow(.15, dt); b.spin = b.vx / b.r; if (Math.abs(b.vx) < 4) b.vx = 0; }
     }
     if (pad.on) {
       const dx = b.x - pad.x, dy = b.y - pad.y, d = Math.hypot(dx, dy), min = PAD_R + b.r;
@@ -332,14 +344,15 @@ function heroFrame(t) {
           const sp = Math.hypot(b.vx, b.vy); if (sp > 2600) { b.vx *= 2600 / sp; b.vy *= 2600 / sp; }
           b.spin += (rvx * ny - rvy * nx) / 60; // styczna składowa = rotacja
           rings.push({ x: pad.x + nx * PAD_R, y: pad.y + ny * PAD_R, t: 0, s: Math.min(1.6, Math.abs(vn) / 900) });
-          if (++hits === 1 && hint) hint.classList.add("is-done");
-          if (hint) hint.dataset.hits = hits;
+          b.live = true;
+          if (++streak > best) { best = streak; try { localStorage.setItem("victoria-rekord", best); } catch {} }
+          showScore(streak === best && streak > 1);
         }
       }
     }
     // cień na podłodze hero
-    const k = 1 - Math.min(1, (h - b.y) / h);
-    hctx.fillStyle = `rgba(0,0,0,${.12 + .25 * k})`; hctx.beginPath(); hctx.ellipse(b.x, h - 4, b.r * (.6 + .6 * k), 3 + 2 * k, 0, 0, 7); hctx.fill();
+    const k = 1 - Math.min(1, (fl - b.y) / fl);
+    hctx.fillStyle = `rgba(0,0,0,${.12 + .25 * k})`; hctx.beginPath(); hctx.ellipse(b.x, fl - 1, b.r * (.6 + .6 * k), 3 + 2 * k, 0, 0, 7); hctx.fill();
     // smuga przy dużej prędkości
     const sp = Math.hypot(b.vx, b.vy);
     if (sp > 900) {
