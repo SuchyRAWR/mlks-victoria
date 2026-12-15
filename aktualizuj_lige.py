@@ -228,7 +228,7 @@ def main():
     assert teams and players, "Nie znaleziono drużyn lub zawodników — zmienił się układ strony ligi?"
     cal = calendar(teams)
     assert cal.count("BEGIN:VEVENT") > 0
-    if not ICS.exists() or ICS.read_text(encoding="utf-8") != cal:
+    if not ICS.exists() or ICS.read_bytes() != cal.encode("utf-8"):
         ICS.write_bytes(cal.encode("utf-8"))
         print(f"Zapisano {ICS} ({cal.count('BEGIN:VEVENT')} meczów)", file=sys.stderr)
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
