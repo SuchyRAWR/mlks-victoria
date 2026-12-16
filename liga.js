@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-15 15:08",
+ "aktualizacja": "2026-12-16 09:05",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -386,13 +386,13 @@ window.LIGA = {
     {
      "miejsce": "3",
      "druzyna": "LKS Orzeł Lizawice 2",
-     "m": "7",
+     "m": "8",
      "pkt": "10",
      "w": "5",
      "r": "0",
-     "p": "2",
-     "gry": "57:39",
-     "sety": "208:159"
+     "p": "3",
+     "gry": "61:49",
+     "sety": ""
     },
     {
      "miejsce": "4",
@@ -407,6 +407,17 @@ window.LIGA = {
     },
     {
      "miejsce": "5",
+     "druzyna": "ULKS ŻOK Żmigród",
+     "m": "8",
+     "pkt": "8",
+     "w": "4",
+     "r": "0",
+     "p": "4",
+     "gry": "48:60",
+     "sety": ""
+    },
+    {
+     "miejsce": "6",
      "druzyna": "LKTS Zenit Międzybórz",
      "m": "8",
      "pkt": "7",
@@ -417,7 +428,7 @@ window.LIGA = {
      "sety": "212:243"
     },
     {
-     "miejsce": "6",
+     "miejsce": "7",
      "druzyna": "KU AZS UE Wrocław 4",
      "m": "7",
      "pkt": "6",
@@ -428,7 +439,7 @@ window.LIGA = {
      "sety": "193:203"
     },
     {
-     "miejsce": "7",
+     "miejsce": "8",
      "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
      "m": "7",
      "pkt": "6",
@@ -439,7 +450,7 @@ window.LIGA = {
      "sety": "201:209"
     },
     {
-     "miejsce": "8",
+     "miejsce": "9",
      "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
      "m": "8",
      "pkt": "6",
@@ -450,7 +461,7 @@ window.LIGA = {
      "sety": "206:233"
     },
     {
-     "miejsce": "9",
+     "miejsce": "10",
      "druzyna": "UKS GOKiS Kąty Wrocławskie",
      "m": "8",
      "pkt": "6",
@@ -459,17 +470,6 @@ window.LIGA = {
      "p": "5",
      "gry": "54:70",
      "sety": "221:254"
-    },
-    {
-     "miejsce": "10",
-     "druzyna": "ULKS ŻOK Żmigród",
-     "m": "7",
-     "pkt": "6",
-     "w": "3",
-     "r": "0",
-     "p": "4",
-     "gry": "38:56",
-     "sety": "154:199"
     },
     {
      "miejsce": "11",
