@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-16 21:18",
+ "aktualizacja": "2026-12-17 02:48",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -119,7 +119,18 @@ window.LIGA = {
    ],
    "tabela": [
     {
-     "miejsce": "1*",
+     "miejsce": "1",
+     "druzyna": "LZS Orion Branda Wrocław",
+     "m": "9",
+     "pkt": "16",
+     "w": "8",
+     "r": "0",
+     "p": "1",
+     "gry": "80:50",
+     "sety": "286:207"
+    },
+    {
+     "miejsce": "2",
      "druzyna": "LKS Odra Entire M Głoska 2",
      "m": "7",
      "pkt": "14",
@@ -128,17 +139,6 @@ window.LIGA = {
      "p": "0",
      "gry": "70:18",
      "sety": "224:94"
-    },
-    {
-     "miejsce": "2*",
-     "druzyna": "LZS Orion Branda Wrocław",
-     "m": "8",
-     "pkt": "14",
-     "w": "7",
-     "r": "0",
-     "p": "1",
-     "gry": "70:44",
-     "sety": "250:181"
     },
     {
      "miejsce": "3",
@@ -176,13 +176,13 @@ window.LIGA = {
     {
      "miejsce": "6",
      "druzyna": "LKS Olimpia Żerniki Wrocławskie",
-     "m": "8",
+     "m": "9",
      "pkt": "8",
      "w": "2",
      "r": "4",
-     "p": "2",
-     "gry": "65:64",
-     "sety": "257:244"
+     "p": "3",
+     "gry": "71:74",
+     "sety": "283:280"
     },
     {
      "miejsce": "7",
@@ -600,13 +600,13 @@ window.LIGA = {
     {
      "miejsce": "1",
      "druzyna": "MKS Rokita Brzeg Dolny 2",
-     "m": "7",
-     "pkt": "14",
-     "w": "7",
+     "m": "8",
+     "pkt": "16",
+     "w": "8",
      "r": "0",
      "p": "0",
-     "gry": "70:19",
-     "sety": "223:84"
+     "gry": "80:20",
+     "sety": "253:92"
     },
     {
      "miejsce": "2",
@@ -666,13 +666,13 @@ window.LIGA = {
     {
      "miejsce": "7",
      "druzyna": "MGLKS Odra Oława 3",
-     "m": "8",
+     "m": "9",
      "pkt": "6",
      "w": "3",
      "r": "0",
-     "p": "5",
-     "gry": "50:60",
-     "sety": "170:211"
+     "p": "6",
+     "gry": "51:70",
+     "sety": "178:241"
     },
     {
      "miejsce": "8",
