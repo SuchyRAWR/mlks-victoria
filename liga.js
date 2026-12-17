@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-17 02:48",
+ "aktualizacja": "2026-12-17 22:16",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -121,13 +121,13 @@ window.LIGA = {
     {
      "miejsce": "1",
      "druzyna": "LZS Orion Branda Wrocław",
-     "m": "9",
-     "pkt": "16",
-     "w": "8",
+     "m": "10",
+     "pkt": "18",
+     "w": "9",
      "r": "0",
      "p": "1",
-     "gry": "80:50",
-     "sety": "286:207"
+     "gry": "90:54",
+     "sety": "320:225"
     },
     {
      "miejsce": "2",
@@ -231,13 +231,13 @@ window.LIGA = {
     {
      "miejsce": "11",
      "druzyna": "ULKS Ciechów",
-     "m": "8",
+     "m": "9",
      "pkt": "3",
      "w": "1",
      "r": "1",
-     "p": "6",
-     "gry": "42:77",
-     "sety": "197:264"
+     "p": "7",
+     "gry": "46:87",
+     "sety": "215:298"
     },
     {
      "miejsce": "12",
@@ -417,7 +417,18 @@ window.LIGA = {
      "sety": "186:213"
     },
     {
-     "miejsce": "6",
+     "miejsce": "6*",
+     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
+     "m": "8",
+     "pkt": "7",
+     "w": "3",
+     "r": "1",
+     "p": "4",
+     "gry": "61:64",
+     "sety": "241:241"
+    },
+    {
+     "miejsce": "7*",
      "druzyna": "LKTS Zenit Międzybórz",
      "m": "8",
      "pkt": "7",
@@ -428,40 +439,18 @@ window.LIGA = {
      "sety": "212:243"
     },
     {
-     "miejsce": "7",
+     "miejsce": "8*",
      "druzyna": "KU AZS UE Wrocław 4",
-     "m": "7",
-     "pkt": "6",
-     "w": "3",
-     "r": "0",
-     "p": "4",
-     "gry": "51:50",
-     "sety": "193:203"
-    },
-    {
-     "miejsce": "8",
-     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
-     "m": "7",
-     "pkt": "6",
-     "w": "3",
-     "r": "0",
-     "p": "4",
-     "gry": "52:55",
-     "sety": "201:209"
-    },
-    {
-     "miejsce": "9",
-     "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
      "m": "8",
-     "pkt": "6",
-     "w": "2",
-     "r": "2",
-     "p": "4 (1)",
-     "gry": "57:67",
-     "sety": "206:233"
+     "pkt": "7",
+     "w": "3",
+     "r": "1",
+     "p": "4",
+     "gry": "60:59",
+     "sety": "225:243"
     },
     {
-     "miejsce": "10",
+     "miejsce": "9*",
      "druzyna": "UKS GOKiS Kąty Wrocławskie",
      "m": "8",
      "pkt": "6",
@@ -470,6 +459,17 @@ window.LIGA = {
      "p": "5",
      "gry": "54:70",
      "sety": "221:254"
+    },
+    {
+     "miejsce": "10*",
+     "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
+     "m": "8",
+     "pkt": "6",
+     "w": "2",
+     "r": "2",
+     "p": "4 (1)",
+     "gry": "57:67",
+     "sety": "206:233"
     },
     {
      "miejsce": "11",
