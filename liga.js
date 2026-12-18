@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-17 22:16",
+ "aktualizacja": "2026-12-18 22:10",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -362,7 +362,7 @@ window.LIGA = {
    ],
    "tabela": [
     {
-     "miejsce": "1",
+     "miejsce": "1*",
      "druzyna": "TKS Granit Strzelin 2",
      "m": "8",
      "pkt": "16",
@@ -373,15 +373,15 @@ window.LIGA = {
      "sety": "276:180"
     },
     {
-     "miejsce": "2",
+     "miejsce": "2*",
      "druzyna": "WKN Świt Wrocław",
-     "m": "8",
-     "pkt": "14",
-     "w": "7",
+     "m": "9",
+     "pkt": "16",
+     "w": "8",
      "r": "0",
      "p": "1",
-     "gry": "77:32",
-     "sety": "266:144"
+     "gry": "87:34",
+     "sety": "300:153"
     },
     {
      "miejsce": "3",
@@ -463,13 +463,13 @@ window.LIGA = {
     {
      "miejsce": "10*",
      "druzyna": "KS Handlo-Trans Paka-Bruk CRS Brzeg Dolny",
-     "m": "8",
+     "m": "9",
      "pkt": "6",
      "w": "2",
      "r": "2",
-     "p": "4 (1)",
-     "gry": "57:67",
-     "sety": "206:233"
+     "p": "5 (1)",
+     "gry": "59:77",
+     "sety": "215:267"
     },
     {
      "miejsce": "11",
