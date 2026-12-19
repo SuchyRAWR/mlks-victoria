@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-19 11:47",
+ "aktualizacja": "2026-12-19 16:55",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -97,8 +97,8 @@ window.LIGA = {
      "kolejka": "1/9",
      "dom": "MLKS Victoria Jelcz-Laskowice",
      "gosc": "LZS Trzebnica",
-     "wynik": null,
-     "id": null
+     "wynik": "10:4",
+     "id": 7415
     },
     {
      "termin": "2027-01-09 16:00",
@@ -153,6 +153,17 @@ window.LIGA = {
     },
     {
      "miejsce": "4",
+     "druzyna": "MLKS Victoria Jelcz-Laskowice",
+     "m": "9",
+     "pkt": "9",
+     "w": "4",
+     "r": "1",
+     "p": "4",
+     "gry": "73:69",
+     "sety": ""
+    },
+    {
+     "miejsce": "5",
      "druzyna": "LZS Płomień Makowice",
      "m": "8",
      "pkt": "8",
@@ -163,7 +174,7 @@ window.LIGA = {
      "sety": "216:213"
     },
     {
-     "miejsce": "5",
+     "miejsce": "6",
      "druzyna": "LZS Tęcza Pisarzowice",
      "m": "8",
      "pkt": "8",
@@ -174,7 +185,7 @@ window.LIGA = {
      "sety": "209:207"
     },
     {
-     "miejsce": "6",
+     "miejsce": "7",
      "druzyna": "LKS Olimpia Żerniki Wrocławskie",
      "m": "9",
      "pkt": "8",
@@ -185,40 +196,29 @@ window.LIGA = {
      "sety": "283:280"
     },
     {
-     "miejsce": "7",
-     "druzyna": "MLKS Victoria Jelcz-Laskowice",
-     "m": "8",
-     "pkt": "7",
-     "w": "3",
-     "r": "1",
-     "p": "4",
-     "gry": "63:65",
-     "sety": "244:245"
-    },
-    {
      "miejsce": "8",
-     "druzyna": "LZS Trzebnica",
-     "m": "8",
-     "pkt": "7",
-     "w": "3",
-     "r": "1",
-     "p": "4",
-     "gry": "65:68",
-     "sety": "248:256"
-    },
-    {
-     "miejsce": "9*",
      "druzyna": "UKS Orzeł Prusice",
-     "m": "8",
-     "pkt": "6",
-     "w": "3",
+     "m": "9",
+     "pkt": "8",
+     "w": "4",
      "r": "0",
      "p": "5",
-     "gry": "53:70",
-     "sety": "226:255"
+     "gry": "63:72",
+     "sety": ""
     },
     {
-     "miejsce": "10*",
+     "miejsce": "9",
+     "druzyna": "LZS Trzebnica",
+     "m": "9",
+     "pkt": "7",
+     "w": "3",
+     "r": "1",
+     "p": "5",
+     "gry": "69:78",
+     "sety": ""
+    },
+    {
+     "miejsce": "10",
      "druzyna": "TKS Granit Strzelin",
      "m": "7",
      "pkt": "6",
@@ -242,13 +242,13 @@ window.LIGA = {
     {
      "miejsce": "12",
      "druzyna": "UKS Ludwikowice",
-     "m": "8",
+     "m": "9",
      "pkt": "0",
      "w": "0",
      "r": "0",
-     "p": "8",
-     "gry": "30:80",
-     "sety": "151:273"
+     "p": "9",
+     "gry": "32:90",
+     "sety": ""
     }
    ],
    "liga": "III liga mężczyzn wschód"
@@ -396,6 +396,17 @@ window.LIGA = {
     },
     {
      "miejsce": "4",
+     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
+     "m": "9",
+     "pkt": "9",
+     "w": "4",
+     "r": "1",
+     "p": "4",
+     "gry": "71:67",
+     "sety": ""
+    },
+    {
+     "miejsce": "5",
      "druzyna": "MLKS Victoria Jelcz-Laskowice 2",
      "m": "8",
      "pkt": "8",
@@ -406,7 +417,7 @@ window.LIGA = {
      "sety": "207:206"
     },
     {
-     "miejsce": "5",
+     "miejsce": "6",
      "druzyna": "ULKS ŻOK Żmigród",
      "m": "8",
      "pkt": "8",
@@ -415,17 +426,6 @@ window.LIGA = {
      "p": "4",
      "gry": "48:60",
      "sety": "186:213"
-    },
-    {
-     "miejsce": "6*",
-     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
-     "m": "8",
-     "pkt": "7",
-     "w": "3",
-     "r": "1",
-     "p": "4",
-     "gry": "61:64",
-     "sety": "241:241"
     },
     {
      "miejsce": "7*",
@@ -452,13 +452,13 @@ window.LIGA = {
     {
      "miejsce": "9*",
      "druzyna": "UKS GOKiS Kąty Wrocławskie",
-     "m": "8",
+     "m": "9",
      "pkt": "6",
      "w": "3",
      "r": "0",
-     "p": "5",
-     "gry": "54:70",
-     "sety": "221:254"
+     "p": "6",
+     "gry": "57:80",
+     "sety": ""
     },
     {
      "miejsce": "10*",
@@ -473,25 +473,25 @@ window.LIGA = {
     },
     {
      "miejsce": "11",
-     "druzyna": "FRAF Tyniec Mały",
-     "m": "8",
-     "pkt": "4",
-     "w": "2 (1)",
-     "r": "0",
+     "druzyna": "KS Ajde Oleśnica",
+     "m": "9",
+     "pkt": "5",
+     "w": "2",
+     "r": "1",
      "p": "6",
-     "gry": "43:68",
-     "sety": "185:235"
+     "gry": "61:78",
+     "sety": "237:291"
     },
     {
      "miejsce": "12",
-     "druzyna": "KS Ajde Oleśnica",
-     "m": "8",
-     "pkt": "3",
-     "w": "1",
-     "r": "1",
-     "p": "6",
-     "gry": "51:73",
-     "sety": "203:267"
+     "druzyna": "FRAF Tyniec Mały",
+     "m": "9",
+     "pkt": "4",
+     "w": "2 (1)",
+     "r": "0",
+     "p": "7",
+     "gry": "48:78",
+     "sety": "209:269"
     }
    ],
    "liga": "IV liga Wrocław"
@@ -611,13 +611,13 @@ window.LIGA = {
     {
      "miejsce": "2",
      "druzyna": "MGLKS Odra Oława 2",
-     "m": "7",
-     "pkt": "14",
-     "w": "7",
+     "m": "8",
+     "pkt": "16",
+     "w": "8",
      "r": "0",
      "p": "0",
-     "gry": "70:21",
-     "sety": "231:88"
+     "gry": "80:29",
+     "sety": "268:114"
     },
     {
      "miejsce": "3*",
@@ -643,25 +643,25 @@ window.LIGA = {
     },
     {
      "miejsce": "5",
-     "druzyna": "FRAF Tyniec Mały 2",
-     "m": "7",
-     "pkt": "7",
-     "w": "3",
-     "r": "1",
-     "p": "3",
-     "gry": "58:52",
-     "sety": "204:193"
+     "druzyna": "MKS Wolavia Wołów 3",
+     "m": "8",
+     "pkt": "8",
+     "w": "4",
+     "r": "0",
+     "p": "4",
+     "gry": "60:51",
+     "sety": ""
     },
     {
      "miejsce": "6",
-     "druzyna": "MKS Wolavia Wołów 3",
-     "m": "7",
-     "pkt": "6",
+     "druzyna": "FRAF Tyniec Mały 2",
+     "m": "8",
+     "pkt": "7",
      "w": "3",
-     "r": "0",
+     "r": "1",
      "p": "4",
-     "gry": "50:50",
-     "sety": "179:174"
+     "gry": "66:62",
+     "sety": "230:230"
     },
     {
      "miejsce": "7",
@@ -710,13 +710,13 @@ window.LIGA = {
     {
      "miejsce": "11",
      "druzyna": "TKS Granit Strzelin 4",
-     "m": "7",
+     "m": "8",
      "pkt": "0",
      "w": "0",
      "r": "0",
-     "p": "7",
-     "gry": "12:70",
-     "sety": "59:213"
+     "p": "8",
+     "gry": "13:80",
+     "sety": ""
     }
    ],
    "liga": "VII liga Wrocław"
