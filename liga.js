@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-19 16:55",
+ "aktualizacja": "2026-12-19 21:17",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -152,7 +152,29 @@ window.LIGA = {
      "sety": "259:232"
     },
     {
-     "miejsce": "4",
+     "miejsce": "4*",
+     "druzyna": "LZS Tęcza Pisarzowice",
+     "m": "9",
+     "pkt": "10",
+     "w": "5",
+     "r": "0",
+     "p": "4",
+     "gry": "68:63",
+     "sety": "242:230"
+    },
+    {
+     "miejsce": "5*",
+     "druzyna": "LKS Olimpia Żerniki Wrocławskie",
+     "m": "10",
+     "pkt": "10",
+     "w": "3",
+     "r": "4",
+     "p": "3",
+     "gry": "81:81",
+     "sety": ""
+    },
+    {
+     "miejsce": "6",
      "druzyna": "MLKS Victoria Jelcz-Laskowice",
      "m": "9",
      "pkt": "9",
@@ -160,43 +182,21 @@ window.LIGA = {
      "r": "1",
      "p": "4",
      "gry": "73:69",
+     "sety": "278:264"
+    },
+    {
+     "miejsce": "7*",
+     "druzyna": "LZS Płomień Makowice",
+     "m": "9",
+     "pkt": "8",
+     "w": "4",
+     "r": "0",
+     "p": "5",
+     "gry": "67:61",
      "sety": ""
     },
     {
-     "miejsce": "5",
-     "druzyna": "LZS Płomień Makowice",
-     "m": "8",
-     "pkt": "8",
-     "w": "4",
-     "r": "0",
-     "p": "4",
-     "gry": "60:51",
-     "sety": "216:213"
-    },
-    {
-     "miejsce": "6",
-     "druzyna": "LZS Tęcza Pisarzowice",
-     "m": "8",
-     "pkt": "8",
-     "w": "4",
-     "r": "0",
-     "p": "4",
-     "gry": "58:57",
-     "sety": "209:207"
-    },
-    {
-     "miejsce": "7",
-     "druzyna": "LKS Olimpia Żerniki Wrocławskie",
-     "m": "9",
-     "pkt": "8",
-     "w": "2",
-     "r": "4",
-     "p": "3",
-     "gry": "71:74",
-     "sety": "283:280"
-    },
-    {
-     "miejsce": "8",
+     "miejsce": "8*",
      "druzyna": "UKS Orzeł Prusice",
      "m": "9",
      "pkt": "8",
@@ -215,18 +215,18 @@ window.LIGA = {
      "r": "1",
      "p": "5",
      "gry": "69:78",
-     "sety": ""
+     "sety": "267:290"
     },
     {
      "miejsce": "10",
      "druzyna": "TKS Granit Strzelin",
-     "m": "7",
+     "m": "8",
      "pkt": "6",
      "w": "2",
      "r": "2",
-     "p": "3",
-     "gry": "58:59",
-     "sety": "220:237"
+     "p": "4",
+     "gry": "64:69",
+     "sety": "243:270"
     },
     {
      "miejsce": "11",
@@ -340,8 +340,8 @@ window.LIGA = {
      "kolejka": "1/9",
      "dom": "MLKS Victoria Jelcz-Laskowice 2",
      "gosc": "ULKS ŻOK Żmigród",
-     "wynik": null,
-     "id": null
+     "wynik": "10:5",
+     "id": 7348
     },
     {
      "termin": "2027-01-09 14:00",
@@ -370,7 +370,7 @@ window.LIGA = {
      "r": "0",
      "p": "0",
      "gry": "90:43",
-     "sety": ""
+     "sety": "309:198"
     },
     {
      "miejsce": "2",
@@ -386,16 +386,27 @@ window.LIGA = {
     {
      "miejsce": "3",
      "druzyna": "LKS Orzeł Lizawice 2",
-     "m": "8",
-     "pkt": "10",
-     "w": "5",
+     "m": "9",
+     "pkt": "12",
+     "w": "6",
      "r": "0",
      "p": "3",
-     "gry": "61:49",
-     "sety": "222:191"
+     "gry": "71:56",
+     "sety": ""
     },
     {
      "miejsce": "4",
+     "druzyna": "MLKS Victoria Jelcz-Laskowice 2",
+     "m": "9",
+     "pkt": "10",
+     "w": "5",
+     "r": "0",
+     "p": "4",
+     "gry": "65:58",
+     "sety": "241:223"
+    },
+    {
+     "miejsce": "5",
      "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
      "m": "9",
      "pkt": "9",
@@ -403,29 +414,18 @@ window.LIGA = {
      "r": "1",
      "p": "4",
      "gry": "71:67",
-     "sety": ""
-    },
-    {
-     "miejsce": "5",
-     "druzyna": "MLKS Victoria Jelcz-Laskowice 2",
-     "m": "8",
-     "pkt": "8",
-     "w": "4",
-     "r": "0",
-     "p": "4",
-     "gry": "55:53",
-     "sety": "207:206"
+     "sety": "277:260"
     },
     {
      "miejsce": "6",
      "druzyna": "ULKS ŻOK Żmigród",
-     "m": "8",
+     "m": "9",
      "pkt": "8",
      "w": "4",
      "r": "0",
-     "p": "4",
-     "gry": "48:60",
-     "sety": "186:213"
+     "p": "5",
+     "gry": "53:70",
+     "sety": "203:247"
     },
     {
      "miejsce": "7*",
@@ -436,18 +436,18 @@ window.LIGA = {
      "r": "1",
      "p": "5",
      "gry": "58:77",
-     "sety": ""
+     "sety": "230:276"
     },
     {
      "miejsce": "8*",
      "druzyna": "KU AZS UE Wrocław 4",
-     "m": "8",
+     "m": "9",
      "pkt": "7",
      "w": "3",
      "r": "1",
-     "p": "4",
-     "gry": "60:59",
-     "sety": "225:243"
+     "p": "5",
+     "gry": "67:69",
+     "sety": ""
     },
     {
      "miejsce": "9*",
@@ -458,7 +458,7 @@ window.LIGA = {
      "r": "0",
      "p": "6",
      "gry": "57:80",
-     "sety": ""
+     "sety": "240:290"
     },
     {
      "miejsce": "10*",
@@ -650,7 +650,7 @@ window.LIGA = {
      "r": "0",
      "p": "4",
      "gry": "60:51",
-     "sety": ""
+     "sety": "210:184"
     },
     {
      "miejsce": "6",
@@ -716,7 +716,7 @@ window.LIGA = {
      "r": "0",
      "p": "8",
      "gry": "13:80",
-     "sety": ""
+     "sety": "69:244"
     }
    ],
    "liga": "VII liga Wrocław"
@@ -838,18 +838,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     11,
-     15
+     13,
+     16
     ],
     "d": [
-     6,
+     7,
      2
     ],
     "sety": [
-     65,
-     74
+     76,
+     81
     ],
-    "forma": "PPWPP",
+    "forma": "PPPWW",
     "mies": {
      "2026-09": [
       2,
@@ -870,9 +870,9 @@ window.LIGA = {
       1
      ],
      "2026-12": [
-      1,
+      3,
+      3,
       2,
-      1,
       0
      ]
     }
@@ -919,18 +919,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     14,
-     11
+     16,
+     12
     ],
     "d": [
-     5,
+     6,
      2
     ],
     "sety": [
-     69,
-     53
+     79,
+     59
     ],
-    "forma": "PPWPW",
+    "forma": "PWWWP",
     "mies": {
      "2026-10": [
       8,
@@ -945,9 +945,9 @@ window.LIGA = {
       1
      ],
      "2026-12": [
+      4,
       2,
-      1,
-      1,
+      2,
       0
      ]
     }
@@ -1201,18 +1201,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     13,
-     6
+     15,
+     7
     ],
     "d": [
-     5,
+     6,
      3
     ],
     "sety": [
-     62,
-     42
+     72,
+     45
     ],
-    "forma": "PPWPW",
+    "forma": "PWPWW",
     "mies": {
      "2026-09": [
       2,
@@ -1233,9 +1233,9 @@ window.LIGA = {
       2
      ],
      "2026-12": [
+      3,
+      2,
       1,
-      1,
-      0,
       1
      ]
     }
@@ -1251,18 +1251,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     9,
-     10
+     12,
+     11
     ],
     "d": [
-     4,
+     5,
      3
     ],
     "sety": [
-     52,
-     54
+     66,
+     58
     ],
-    "forma": "PWPPP",
+    "forma": "PPWWW",
     "mies": {
      "2026-09": [
       1,
@@ -1283,9 +1283,9 @@ window.LIGA = {
       1
      ],
      "2026-12": [
-      0,
-      2,
-      0,
+      3,
+      3,
+      1,
       1
      ]
     }
@@ -1418,18 +1418,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     4,
-     16
+     5,
+     18
     ],
     "d": [
-     1,
+     2,
      3
     ],
     "sety": [
-     28,
-     60
+     35,
+     66
     ],
-    "forma": "WPPPP",
+    "forma": "PPWPP",
     "mies": {
      "2026-09": [
       0,
@@ -1450,9 +1450,9 @@ window.LIGA = {
       1
      ],
      "2026-12": [
-      0,
-      3,
-      0,
+      1,
+      5,
+      1,
       1
      ]
     }
@@ -1543,18 +1543,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     10,
+     13,
      1
     ],
     "d": [
-     3,
+     4,
      0
     ],
     "sety": [
-     39,
-     5
+     51,
+     6
     ],
-    "forma": "WWPWW",
+    "forma": "WWWWW",
     "mies": {
      "2026-09": [
       4,
@@ -1569,9 +1569,9 @@ window.LIGA = {
       0
      ],
      "2026-12": [
+      5,
+      1,
       2,
-      1,
-      1,
       0
      ]
     }
@@ -1617,18 +1617,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     17,
-     10
+     18,
+     12
     ],
     "d": [
-     3,
+     4,
      5
     ],
     "sety": [
-     75,
-     59
+     82,
+     66
     ],
-    "forma": "WWWWW",
+    "forma": "WWWPP",
     "mies": {
      "2026-09": [
       0,
@@ -1649,9 +1649,9 @@ window.LIGA = {
       3
      ],
      "2026-12": [
-      3,
-      0,
-      1,
+      4,
+      2,
+      2,
       0
      ]
     }
@@ -1787,22 +1787,28 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     4,
-     0
+     6,
+     1
     ],
     "d": [
-     1,
+     2,
      0
     ],
     "sety": [
-     15,
-     4
+     24,
+     8
     ],
-    "forma": "WWWW",
+    "forma": "WWWWP",
     "mies": {
      "2026-11": [
       4,
       0,
+      1,
+      0
+     ],
+     "2026-12": [
+      2,
+      1,
       1,
       0
      ]
@@ -4184,6 +4190,170 @@ window.LIGA = {
     }
    ]
   },
+  "7415": {
+   "data": "2026-12-19",
+   "liga": "3W",
+   "poj": [
+    {
+     "nr": 1,
+     "nasi": [
+      "Bogusław Szandała"
+     ],
+     "rywale": [
+      "Bartosz Prażmo"
+     ],
+     "wynik": "3:0",
+     "sety": "11:3, 11:6, 11:3"
+    },
+    {
+     "nr": 2,
+     "nasi": [
+      "Paweł Świder"
+     ],
+     "rywale": [
+      "Andrzej Chabiński"
+     ],
+     "wynik": "3:0",
+     "sety": "11:5, 11:3, 11:4"
+    },
+    {
+     "nr": 3,
+     "nasi": [
+      "Valiantsin Dziamidchyk"
+     ],
+     "rywale": [
+      "Marek Białek"
+     ],
+     "wynik": "3:0",
+     "sety": "11:3, 11:2, 11:8"
+    },
+    {
+     "nr": 4,
+     "nasi": [
+      "Daniel Buchta"
+     ],
+     "rywale": [
+      "Paweł Komorowski"
+     ],
+     "wynik": "2:3",
+     "sety": "5:11, 4:11, 11:8, 11:8, 1:11"
+    },
+    {
+     "nr": 5,
+     "nasi": [
+      "Daniel Buchta",
+      "Valiantsin Dziamidchyk"
+     ],
+     "rywale": [
+      "Bartosz Prażmo",
+      "Marek Białek"
+     ],
+     "wynik": "3:1",
+     "sety": "11:6, 9:11, 11:7, 14:12"
+    },
+    {
+     "nr": 6,
+     "nasi": [
+      "Paweł Świder",
+      "Bogusław Szandała"
+     ],
+     "rywale": [
+      "Paweł Komorowski",
+      "Andrzej Chabiński"
+     ],
+     "wynik": "3:1",
+     "sety": "10:12, 12:10, 11:8, 11:6"
+    },
+    {
+     "nr": 7,
+     "nasi": [
+      "Bogusław Szandała"
+     ],
+     "rywale": [
+      "Andrzej Chabiński"
+     ],
+     "wynik": "3:0",
+     "sety": "11:9, 11:7, 11:6"
+    },
+    {
+     "nr": 8,
+     "nasi": [
+      "Paweł Świder"
+     ],
+     "rywale": [
+      "Bartosz Prażmo"
+     ],
+     "wynik": "0:3",
+     "sety": "8:11, 11:13, 6:11"
+    },
+    {
+     "nr": 9,
+     "nasi": [
+      "Daniel Buchta"
+     ],
+     "rywale": [
+      "Marek Białek"
+     ],
+     "wynik": "3:2",
+     "sety": "13:15, 11:6, 9:11, 11:8, 11:4"
+    },
+    {
+     "nr": 10,
+     "nasi": [
+      "Valiantsin Dziamidchyk"
+     ],
+     "rywale": [
+      "Paweł Komorowski"
+     ],
+     "wynik": "3:2",
+     "sety": "11:8, 11:9, 5:11, 8:11, 11:7"
+    },
+    {
+     "nr": 11,
+     "nasi": [
+      "Bogusław Szandała"
+     ],
+     "rywale": [
+      "Paweł Janiszewski"
+     ],
+     "wynik": "3:0",
+     "sety": "11:7, 11:4, 11:1"
+    },
+    {
+     "nr": 12,
+     "nasi": [
+      "Valiantsin Dziamidchyk"
+     ],
+     "rywale": [
+      "Bartosz Prażmo"
+     ],
+     "wynik": "1:3",
+     "sety": "11:4, 5:11, 7:11, 5:11"
+    },
+    {
+     "nr": 13,
+     "nasi": [
+      "Paweł Świder"
+     ],
+     "rywale": [
+      "Paweł Komorowski"
+     ],
+     "wynik": "1:3",
+     "sety": "7:11, 11:4, 11:13, 9:11"
+    },
+    {
+     "nr": 14,
+     "nasi": [
+      "Daniel Buchta"
+     ],
+     "rywale": [
+      "Andrzej Chabiński"
+     ],
+     "wynik": "3:1",
+     "sety": "7:11, 11:9, 11:4, 11:4"
+    }
+   ]
+  },
   "7371": {
    "data": "2026-10-03",
    "liga": "3W",
@@ -5854,6 +6024,174 @@ window.LIGA = {
      ],
      "wynik": "0:3",
      "sety": "5:11, 6:11, 5:11"
+    }
+   ]
+  },
+  "7348": {
+   "data": "2026-12-19",
+   "liga": "4WR",
+   "poj": [
+    {
+     "nr": 1,
+     "nasi": [
+      "Paweł Lewko"
+     ],
+     "rywale": [
+      "Paweł Chorzępa"
+     ],
+     "wynik": "2:3",
+     "sety": "11:13, 11:6, 11:7, 10:12, 6:11"
+    },
+    {
+     "nr": 2,
+     "nasi": [
+      "Marcin Pruszyński"
+     ],
+     "rywale": [],
+     "wynik": "3:0",
+     "sety": "11:0, 11:0, 11:0"
+    },
+    {
+     "nr": 3,
+     "nasi": [
+      "Marcin Żygadło"
+     ],
+     "rywale": [
+      "Jan Chorzępa"
+     ],
+     "wynik": "3:0",
+     "sety": "11:3, 11:3, 11:1"
+    },
+    {
+     "nr": 4,
+     "nasi": [
+      "Mariusz Kucharzyszyn"
+     ],
+     "rywale": [
+      "Krzysztof Przybylski"
+     ],
+     "wynik": "1:3",
+     "sety": "11:9, 12:14, 6:11, 5:11"
+    },
+    {
+     "nr": 5,
+     "nasi": [
+      "Mariusz Kucharzyszyn",
+      "Marcin Żygadło"
+     ],
+     "rywale": [
+      "Paweł Chorzępa",
+      "Krzysztof Przybylski"
+     ],
+     "wynik": "3:0",
+     "sety": "14:12, 11:8, 11:9"
+    },
+    {
+     "nr": 6,
+     "nasi": [
+      "Marcin Pruszyński",
+      "Paweł Lewko"
+     ],
+     "rywale": [
+      "Jan Chorzępa"
+     ],
+     "wynik": "3:0",
+     "sety": "11:0, 11:0, 11:0"
+    },
+    {
+     "nr": 7,
+     "nasi": [
+      "Paweł Lewko"
+     ],
+     "rywale": [],
+     "wynik": "3:0",
+     "sety": "11:0, 11:0, 11:0"
+    },
+    {
+     "nr": 8,
+     "nasi": [
+      "Marcin Pruszyński"
+     ],
+     "rywale": [
+      "Paweł Chorzępa"
+     ],
+     "wynik": "1:3",
+     "sety": "13:11, 5:11, 7:11, 8:11"
+    },
+    {
+     "nr": 9,
+     "nasi": [
+      "Mariusz Kucharzyszyn"
+     ],
+     "rywale": [
+      "Jan Chorzępa"
+     ],
+     "wynik": "3:0",
+     "sety": "11:8, 11:3, 11:9"
+    },
+    {
+     "nr": 10,
+     "nasi": [
+      "Marcin Żygadło"
+     ],
+     "rywale": [
+      "Krzysztof Przybylski"
+     ],
+     "wynik": "3:1",
+     "sety": "8:11, 11:8, 11:8, 11:7"
+    },
+    {
+     "nr": 11,
+     "nasi": [
+      "Paweł Lewko"
+     ],
+     "rywale": [
+      "Jan Chorzępa"
+     ],
+     "wynik": "3:0",
+     "sety": "11:5, 11:3, 11:9"
+    },
+    {
+     "nr": 12,
+     "nasi": [
+      "Marcin Żygadło"
+     ],
+     "rywale": [
+      "Paweł Chorzępa"
+     ],
+     "wynik": "0:3",
+     "sety": "7:11, 3:11, 10:12"
+    },
+    {
+     "nr": 13,
+     "nasi": [
+      "Marcin Pruszyński"
+     ],
+     "rywale": [
+      "Krzysztof Przybylski"
+     ],
+     "wynik": "0:3",
+     "sety": "9:11, 12:14, 18:20"
+    },
+    {
+     "nr": 14,
+     "nasi": [
+      "Mariusz Kucharzyszyn"
+     ],
+     "rywale": [],
+     "wynik": "3:0",
+     "sety": "11:0, 11:0, 11:0"
+    },
+    {
+     "nr": 15,
+     "nasi": [
+      "Paweł Lewko"
+     ],
+     "rywale": [
+      "Krzysztof Przybylski"
+     ],
+     "wynik": "3:1",
+     "sety": "11:6, 6:11, 13:11, 11:6"
     }
    ]
   }
