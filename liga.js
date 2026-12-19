@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-18 22:10",
+ "aktualizacja": "2026-12-19 11:47",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -143,13 +143,13 @@ window.LIGA = {
     {
      "miejsce": "3",
      "druzyna": "KU AZS UE Wrocław 3",
-     "m": "7",
-     "pkt": "11",
-     "w": "5",
+     "m": "8",
+     "pkt": "13",
+     "w": "6",
      "r": "1",
      "p": "1",
-     "gry": "63:51",
-     "sety": "226:209"
+     "gry": "73:54",
+     "sety": "259:232"
     },
     {
      "miejsce": "4",
@@ -242,13 +242,13 @@ window.LIGA = {
     {
      "miejsce": "12",
      "druzyna": "UKS Ludwikowice",
-     "m": "7",
+     "m": "8",
      "pkt": "0",
      "w": "0",
      "r": "0",
-     "p": "7",
-     "gry": "27:70",
-     "sety": "128:240"
+     "p": "8",
+     "gry": "30:80",
+     "sety": "151:273"
     }
    ],
    "liga": "III liga mężczyzn wschód"
@@ -362,18 +362,18 @@ window.LIGA = {
    ],
    "tabela": [
     {
-     "miejsce": "1*",
+     "miejsce": "1",
      "druzyna": "TKS Granit Strzelin 2",
-     "m": "8",
-     "pkt": "16",
-     "w": "8",
+     "m": "9",
+     "pkt": "18",
+     "w": "9",
      "r": "0",
      "p": "0",
-     "gry": "80:40",
-     "sety": "276:180"
+     "gry": "90:43",
+     "sety": ""
     },
     {
-     "miejsce": "2*",
+     "miejsce": "2",
      "druzyna": "WKN Świt Wrocław",
      "m": "9",
      "pkt": "16",
@@ -430,13 +430,13 @@ window.LIGA = {
     {
      "miejsce": "7*",
      "druzyna": "LKTS Zenit Międzybórz",
-     "m": "8",
+     "m": "9",
      "pkt": "7",
      "w": "3",
      "r": "1",
-     "p": "4",
-     "gry": "55:67",
-     "sety": "212:243"
+     "p": "5",
+     "gry": "58:77",
+     "sety": ""
     },
     {
      "miejsce": "8*",
