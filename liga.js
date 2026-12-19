@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-19 21:17",
+ "aktualizacja": "2026-12-20 00:53",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -620,7 +620,18 @@ window.LIGA = {
      "sety": "268:114"
     },
     {
-     "miejsce": "3*",
+     "miejsce": "3",
+     "druzyna": "El Gordito Świt Wrocław 5",
+     "m": "8",
+     "pkt": "12",
+     "w": "6",
+     "r": "0",
+     "p": "2",
+     "gry": "72:41",
+     "sety": "234:155"
+    },
+    {
+     "miejsce": "4",
      "druzyna": "WZSN Start Wrocław",
      "m": "7",
      "pkt": "10",
@@ -629,17 +640,6 @@ window.LIGA = {
      "p": "2",
      "gry": "54:41",
      "sety": "183:146"
-    },
-    {
-     "miejsce": "4*",
-     "druzyna": "El Gordito Świt Wrocław 5",
-     "m": "7",
-     "pkt": "10",
-     "w": "5",
-     "r": "0",
-     "p": "2",
-     "gry": "62:41",
-     "sety": "204:152"
     },
     {
      "miejsce": "5",
@@ -688,13 +688,13 @@ window.LIGA = {
     {
      "miejsce": "9",
      "druzyna": "LKTS Zenit Międzybórz 2",
-     "m": "7",
+     "m": "8",
      "pkt": "5",
      "w": "2",
      "r": "1",
-     "p": "4",
-     "gry": "41:58",
-     "sety": "161:193"
+     "p": "5",
+     "gry": "41:68",
+     "sety": "164:223"
     },
     {
      "miejsce": "10",
