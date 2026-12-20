@@ -29,6 +29,8 @@ $("#grupaSel").innerHTML = D.treningi.map(t => `<option>${esc(t.grupa)}</option>
 const LG = window.LIGA || { druzyny: [], zawodnicy: [] };
 const ours = n => /Victoria Jelcz-Laskowice/.test(n);
 const short = n => n.replace("MLKS Victoria Jelcz-Laskowice", "Victoria");
+// serwis ligi zapisuje kolejkę jako "runda/kolejka", np. "1/9"
+const kol = k => { const [r, n] = String(k).split("/"); return n ? `${n}. kolejka (${r}. runda)` : `kolejka ${k}`; };
 const roman = n => ["I", "II", "III", "IV", "V"][+(n.match(/ (\d)$/) || [0, 1])[1] - 1];
 const score = m => { const [h, a] = m.wynik.split(":").map(Number), home = ours(m.dom); return { our: home ? h : a, their: home ? a : h, opp: home ? m.gosc : m.dom }; };
 const verb = (o, t) => o > t ? "wygrywa" : o < t ? "przegrywa" : "remisuje";
@@ -53,7 +55,7 @@ const bestOf = m => { // najlepsi zawodnicy meczu: [nazwisko, wygrane single, wy
 const autoNews = LG.druzyny.flatMap(t => t.mecze.filter(m => m.wynik).map(m => {
   const { our, their, opp } = score(m);
   return { data: m.termin.slice(0, 10), kategoria: "Rozgrywki", tytul: `${short(t.nazwa)} ${verb(our, their)} ${our}:${their} z ${opp}`,
-    tresc: `${t.liga}, kolejka ${m.kolejka} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\n${report(m)}Wynik z serwisu ligowego DOZTS.`,
+    tresc: `${t.liga}, ${kol(m.kolejka)} (${m.termin}).\n${m.dom} – ${m.gosc}: ${m.wynik}.\n\n${report(m)}Wynik z serwisu ligowego DOZTS.`,
     grafika: { team: short(t.nazwa), opp, our, their, liga: t.liga, kolejka: m.kolejka, data: m.termin.slice(0, 10), best: bestOf(m) } };
 })).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 6);
 
@@ -187,7 +189,7 @@ function showTeam(i) {
   $(".table__wrap").classList.add("is-in");
 }
 if (LG.druzyny.length) {
-  $("#teamTabs").innerHTML = LG.druzyny.map((t, i) => `<button class="chip" role="tab" data-team="${i}">${esc(short(t.nazwa))}</button>`).join("");
+  $("#teamTabs").innerHTML = LG.druzyny.map((t, i) => `<button class="chip" role="tab" data-team="${i}">${esc(short(t.nazwa))} · ${esc(t.liga.split(" ").slice(0, 2).join(" "))}</button>`).join("");
   $("#teamTabs").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) showTeam(+b.dataset.team); });
   showTeam(0);
   const ics = new URL("kalendarz.ics", location.href);
@@ -302,7 +304,7 @@ const fbGraphic = async g => {
   const { c, x, H } = await gfxBase();
   const res = g.our > g.their ? "Wygrana!" : g.our < g.their ? "Porażka" : "Remis";
   x.fillStyle = "#ffd1d3"; x.font = H(600, 30); x.letterSpacing = "6px";
-  x.fillText(`${g.liga} · kolejka ${g.kolejka}`.toUpperCase(), 150, 120); x.letterSpacing = "0px";
+  x.fillText(`${g.liga} · ${kol(g.kolejka)}`.toUpperCase(), 150, 120); x.letterSpacing = "0px";
   x.fillStyle = "#fff"; x.font = H("900 italic", 120); x.fillText(res.toUpperCase(), 150, 250);
   x.font = H("900 italic", 330); x.fillStyle = "#fff"; x.fillText(String(g.our), 150, 560);
   const wO = x.measureText(String(g.our)).width; x.fillStyle = "#ff3b30"; x.fillText(":", 160 + wO, 545);
