@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-20 00:53",
+ "aktualizacja": "2026-12-20 11:52",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -204,7 +204,7 @@ window.LIGA = {
      "r": "0",
      "p": "5",
      "gry": "63:72",
-     "sety": ""
+     "sety": "258:269"
     },
     {
      "miejsce": "9",
@@ -248,7 +248,7 @@ window.LIGA = {
      "r": "0",
      "p": "9",
      "gry": "32:90",
-     "sety": ""
+     "sety": "165:305"
     }
    ],
    "liga": "III liga mężczyzn wschód"
