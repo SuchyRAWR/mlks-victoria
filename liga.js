@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-20 11:52",
+ "aktualizacja": "2026-12-20 17:43",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -584,8 +584,8 @@ window.LIGA = {
      "kolejka": "1/9",
      "dom": "WZSN Start Wrocław",
      "gosc": "MLKS Victoria Jelcz-Laskowice 3",
-     "wynik": null,
-     "id": null
+     "wynik": "10:2",
+     "id": 7601
     },
     {
      "termin": "2027-01-16 10:00",
@@ -620,7 +620,18 @@ window.LIGA = {
      "sety": "268:114"
     },
     {
-     "miejsce": "3",
+     "miejsce": "3*",
+     "druzyna": "WZSN Start Wrocław",
+     "m": "8",
+     "pkt": "12",
+     "w": "6",
+     "r": "0",
+     "p": "2",
+     "gry": "64:43",
+     "sety": "216:157"
+    },
+    {
+     "miejsce": "4*",
      "druzyna": "El Gordito Świt Wrocław 5",
      "m": "8",
      "pkt": "12",
@@ -629,17 +640,6 @@ window.LIGA = {
      "p": "2",
      "gry": "72:41",
      "sety": "234:155"
-    },
-    {
-     "miejsce": "4",
-     "druzyna": "WZSN Start Wrocław",
-     "m": "7",
-     "pkt": "10",
-     "w": "5",
-     "r": "0",
-     "p": "2",
-     "gry": "54:41",
-     "sety": "183:146"
     },
     {
      "miejsce": "5",
@@ -699,13 +699,13 @@ window.LIGA = {
     {
      "miejsce": "10",
      "druzyna": "MLKS Victoria Jelcz-Laskowice 3",
-     "m": "8",
+     "m": "9",
      "pkt": "2",
      "w": "1",
      "r": "0",
-     "p": "7",
-     "gry": "39:71",
-     "sety": "154:245"
+     "p": "8",
+     "gry": "41:81",
+     "sety": "165:278"
     },
     {
      "miejsce": "11",
@@ -962,18 +962,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     8,
-     7
+     9,
+     9
     ],
     "d": [
      2,
-     3
+     4
     ],
     "sety": [
-     33,
-     40
+     39,
+     51
     ],
-    "forma": "WPPPP",
+    "forma": "PPPWP",
     "mies": {
      "2026-09": [
       3,
@@ -992,6 +992,12 @@ window.LIGA = {
       5,
       0,
       2
+     ],
+     "2026-12": [
+      1,
+      2,
+      0,
+      1
      ]
     }
    }
@@ -1152,17 +1158,17 @@ window.LIGA = {
    "staty": {
     "s": [
      5,
-     11
+     13
     ],
     "d": [
      2,
-     3
+     4
     ],
     "sety": [
-     32,
-     47
+     34,
+     56
     ],
-    "forma": "PPPWW",
+    "forma": "PWWPP",
     "mies": {
      "2026-09": [
       0,
@@ -1184,9 +1190,9 @@ window.LIGA = {
      ],
      "2026-12": [
       2,
-      0,
+      2,
       1,
-      0
+      1
      ]
     }
    }
@@ -1332,17 +1338,17 @@ window.LIGA = {
    "staty": {
     "s": [
      2,
-     7
+     9
     ],
     "d": [
      0,
-     3
+     4
     ],
     "sety": [
      11,
-     32
+     41
     ],
-    "forma": "PPPWW",
+    "forma": "PWWPP",
     "mies": {
      "2026-09": [
       0,
@@ -1364,9 +1370,9 @@ window.LIGA = {
      ],
      "2026-12": [
       2,
+      2,
       0,
-      0,
-      0
+      1
      ]
     }
    }
@@ -1380,18 +1386,18 @@ window.LIGA = {
    ],
    "staty": {
     "s": [
-     0,
-     3
+     1,
+     5
     ],
     "d": [
      0,
-     1
+     2
     ],
     "sety": [
-     2,
-     12
+     6,
+     22
     ],
-    "forma": "PPP",
+    "forma": "PPPWP",
     "mies": {
      "2026-09": [
       0,
@@ -1401,6 +1407,12 @@ window.LIGA = {
      ],
      "2026-11": [
       0,
+      2,
+      0,
+      1
+     ],
+     "2026-12": [
+      1,
       2,
       0,
       1
@@ -4920,6 +4932,148 @@ window.LIGA = {
      ],
      "wynik": "0:3",
      "sety": "9:11, 6:11, 4:11"
+    }
+   ]
+  },
+  "7601": {
+   "data": "2026-12-19",
+   "liga": "7WR",
+   "poj": [
+    {
+     "nr": 1,
+     "nasi": [
+      "Paweł Gołojuch"
+     ],
+     "rywale": [
+      "Julia Zając"
+     ],
+     "wynik": "2:3",
+     "sety": "11:7, 11:8, 9:11, 5:11, 5:11"
+    },
+    {
+     "nr": 2,
+     "nasi": [
+      "Antoni Król-Łapiak"
+     ],
+     "rywale": [
+      "Zbigniew Wrzask"
+     ],
+     "wynik": "2:3",
+     "sety": "14:12, 11:6, 9:11, 9:11, 4:11"
+    },
+    {
+     "nr": 3,
+     "nasi": [
+      "Dawid Pieszczyński"
+     ],
+     "rywale": [
+      "Dariusz Nowosada"
+     ],
+     "wynik": "0:3",
+     "sety": "4:11, 7:11, 7:11"
+    },
+    {
+     "nr": 4,
+     "nasi": [
+      "Bartosz Pieszczyński"
+     ],
+     "rywale": [
+      "Jacek Lachowski"
+     ],
+     "wynik": "0:3",
+     "sety": "8:11, 7:11, 2:11"
+    },
+    {
+     "nr": 5,
+     "nasi": [
+      "Paweł Gołojuch",
+      "Dawid Pieszczyński"
+     ],
+     "rywale": [
+      "Julia Zając",
+      "Jacek Lachowski"
+     ],
+     "wynik": "1:3",
+     "sety": "11:8, 11:13, 9:11, 6:11"
+    },
+    {
+     "nr": 6,
+     "nasi": [
+      "Bartosz Pieszczyński",
+      "Antoni Król-Łapiak"
+     ],
+     "rywale": [
+      "Zbigniew Wrzask",
+      "Dariusz Nowosada"
+     ],
+     "wynik": "0:3",
+     "sety": "7:11, 6:11, 4:11"
+    },
+    {
+     "nr": 7,
+     "nasi": [
+      "Antoni Król-Łapiak"
+     ],
+     "rywale": [
+      "Julia Zając"
+     ],
+     "wynik": "0:3",
+     "sety": "4:11, 3:11, 9:11"
+    },
+    {
+     "nr": 8,
+     "nasi": [
+      "Paweł Gołojuch"
+     ],
+     "rywale": [
+      "Zbigniew Wrzask"
+     ],
+     "wynik": "3:2",
+     "sety": "11:6, 11:7, 6:11, 8:11, 11:5"
+    },
+    {
+     "nr": 9,
+     "nasi": [
+      "Dawid Pieszczyński"
+     ],
+     "rywale": [
+      "Jacek Lachowski"
+     ],
+     "wynik": "3:1",
+     "sety": "11:8, 5:11, 11:4, 11:4"
+    },
+    {
+     "nr": 10,
+     "nasi": [
+      "Bartosz Pieszczyński"
+     ],
+     "rywale": [
+      "Dariusz Nowosada"
+     ],
+     "wynik": "0:3",
+     "sety": "6:11, 8:11, 5:11"
+    },
+    {
+     "nr": 11,
+     "nasi": [
+      "Dawid Pieszczyński"
+     ],
+     "rywale": [
+      "Julia Zając"
+     ],
+     "wynik": "0:3",
+     "sety": "6:11, 7:11, 8:11"
+    },
+    {
+     "nr": 12,
+     "nasi": [
+      "Paweł Gołojuch"
+     ],
+     "rywale": [
+      "Dariusz Nowosada"
+     ],
+     "wynik": "0:3",
+     "sety": "8:11, 5:11, 8:11"
     }
    ]
   },
