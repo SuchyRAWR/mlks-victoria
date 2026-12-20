@@ -21,8 +21,15 @@ ADRES = "pl. Partyzantów 1, 55-220 Jelcz-Laskowice"
 
 def fetch(action, id_):
     req = urllib.request.Request(f"{BASE}?action={action}&id={id_}", headers={"User-Agent": "Mozilla/5.0 (strona klubu MLKS Victoria)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        body = r.read().decode("utf-8", "replace")
+    for proba in range(3):  # serwis ligi czasem chwilowo nie odpowiada
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8", "replace")
+            break
+        except OSError:  # URLError i TimeoutError dziedziczą po OSError
+            if proba == 2:
+                raise
+            time.sleep(60 * (proba + 1))
     time.sleep(1)
     return body
 
