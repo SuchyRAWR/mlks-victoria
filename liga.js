@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-21 01:26",
+ "aktualizacja": "2026-12-22 00:36",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -171,7 +171,7 @@ window.LIGA = {
      "r": "4",
      "p": "3",
      "gry": "81:81",
-     "sety": ""
+     "sety": "321:310"
     },
     {
      "miejsce": "6",
@@ -193,7 +193,7 @@ window.LIGA = {
      "r": "0",
      "p": "5",
      "gry": "67:61",
-     "sety": ""
+     "sety": "246:251"
     },
     {
      "miejsce": "8*",
