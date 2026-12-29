@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-29 02:07",
+ "aktualizacja": "2026-12-29 23:44",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -174,7 +174,18 @@ window.LIGA = {
      "sety": "321:310"
     },
     {
-     "miejsce": "6",
+     "miejsce": "6*",
+     "druzyna": "LZS Płomień Makowice",
+     "m": "10",
+     "pkt": "10",
+     "w": "5",
+     "r": "0",
+     "p": "5",
+     "gry": "77:65",
+     "sety": "278:268"
+    },
+    {
+     "miejsce": "7",
      "druzyna": "MLKS Victoria Jelcz-Laskowice",
      "m": "9",
      "pkt": "9",
@@ -185,18 +196,7 @@ window.LIGA = {
      "sety": "278:264"
     },
     {
-     "miejsce": "7*",
-     "druzyna": "LZS Płomień Makowice",
-     "m": "9",
-     "pkt": "8",
-     "w": "4",
-     "r": "0",
-     "p": "5",
-     "gry": "67:61",
-     "sety": "246:251"
-    },
-    {
-     "miejsce": "8*",
+     "miejsce": "8",
      "druzyna": "UKS Orzeł Prusice",
      "m": "9",
      "pkt": "8",
@@ -209,13 +209,13 @@ window.LIGA = {
     {
      "miejsce": "9",
      "druzyna": "LZS Trzebnica",
-     "m": "9",
+     "m": "10",
      "pkt": "7",
      "w": "3",
      "r": "1",
-     "p": "5",
-     "gry": "69:78",
-     "sety": "267:290"
+     "p": "6",
+     "gry": "73:88",
+     "sety": "284:322"
     },
     {
      "miejsce": "10",
