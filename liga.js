@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-22 00:36",
+ "aktualizacja": "2026-12-29 02:07",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -101,7 +101,7 @@ window.LIGA = {
      "id": 7415
     },
     {
-     "termin": "2027-01-09 16:00",
+     "termin": "2027-01-09 11:00",
      "kolejka": "1/10",
      "dom": "MLKS Victoria Jelcz-Laskowice",
      "gosc": "TKS Granit Strzelin",
@@ -132,13 +132,13 @@ window.LIGA = {
     {
      "miejsce": "2",
      "druzyna": "LKS Odra Entire M Głoska 2",
-     "m": "7",
-     "pkt": "14",
-     "w": "7",
+     "m": "8",
+     "pkt": "16",
+     "w": "8",
      "r": "0",
      "p": "0",
-     "gry": "70:18",
-     "sety": "224:94"
+     "gry": "80:18",
+     "sety": "254:97"
     },
     {
      "miejsce": "3",
@@ -220,13 +220,13 @@ window.LIGA = {
     {
      "miejsce": "10",
      "druzyna": "TKS Granit Strzelin",
-     "m": "8",
+     "m": "9",
      "pkt": "6",
      "w": "2",
      "r": "2",
-     "p": "4",
-     "gry": "64:69",
-     "sety": "243:270"
+     "p": "5",
+     "gry": "64:79",
+     "sety": "246:300"
     },
     {
      "miejsce": "11",
