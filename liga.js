@@ -1,6 +1,6 @@
 /* Wygenerowane przez aktualizuj_lige.py — nie edytuj ręcznie. */
 window.LIGA = {
- "aktualizacja": "2026-12-29 23:44",
+ "aktualizacja": "2026-12-30 23:47",
  "zrodlo": "https://liga.dozts.pl/index.php?action=club&id=44",
  "klub": {
   "email": "victoria.jelcz.laskowice@op.pl",
@@ -396,6 +396,17 @@ window.LIGA = {
     },
     {
      "miejsce": "4",
+     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
+     "m": "10",
+     "pkt": "11",
+     "w": "5",
+     "r": "1",
+     "p": "4",
+     "gry": "81:74",
+     "sety": "310:295"
+    },
+    {
+     "miejsce": "5",
      "druzyna": "MLKS Victoria Jelcz-Laskowice 2",
      "m": "9",
      "pkt": "10",
@@ -404,17 +415,6 @@ window.LIGA = {
      "p": "4",
      "gry": "65:58",
      "sety": "241:223"
-    },
-    {
-     "miejsce": "5",
-     "druzyna": "LKS Olimpia Żerniki Wrocławskie 2",
-     "m": "9",
-     "pkt": "9",
-     "w": "4",
-     "r": "1",
-     "p": "4",
-     "gry": "71:67",
-     "sety": "277:260"
     },
     {
      "miejsce": "6",
@@ -474,13 +474,13 @@ window.LIGA = {
     {
      "miejsce": "11",
      "druzyna": "KS Ajde Oleśnica",
-     "m": "9",
+     "m": "10",
      "pkt": "5",
      "w": "2",
      "r": "1",
-     "p": "6",
-     "gry": "61:78",
-     "sety": "237:291"
+     "p": "7",
+     "gry": "68:88",
+     "sety": "272:324"
     },
     {
      "miejsce": "12",
